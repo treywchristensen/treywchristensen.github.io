@@ -55,6 +55,16 @@
             "@type": "CollegeOrUniversity",
             "name": "George Washington University"
           },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Troy University"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "University of Iowa"
+            }
+          ],
           "sameAs": [
             "https://github.com/treywchristensen",
             "https://www.linkedin.com/in/trey-christensen-b22666263/"
@@ -174,8 +184,9 @@
 
     .highlights-list {
       list-style: none;
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      justify-content: start;
       gap: 10px 28px;
       margin: 0;
       padding: 0;
@@ -1864,7 +1875,8 @@
       }
 
       .highlights-list {
-        gap: 8px 18px;
+        grid-template-columns: 1fr;
+        gap: 8px;
       }
 
       .case-card.is-featured:not(.is-expanded) .featured-summary-full,
@@ -2370,7 +2382,7 @@
                   </div>
 
                   <div class="featured-section">
-                    <h4>Key Strategic Recommendations</h4>
+                    <h4>Strategic Deliverables</h4>
                     <p>The consulting team delivered strategic recommendations to the client on AI commercialization, productization, and growth priorities.</p>
                   </div>
 
@@ -2661,9 +2673,9 @@
               <p class="stage-context">George Washington University<br />Expected May 2027</p>
             </div>
             <div class="timeline-body">
-              <h3>Global STEM MBA</h3>
+              <h3>STEM MBA Candidate</h3>
               <p>
-                Currently pursuing a Global STEM MBA focused on business strategy, technology, artificial intelligence, innovation, analytical decision-making, and organizational leadership.
+                Pursuing a Master of Business Administration with a STEM focus on business strategy, technology, artificial intelligence, innovation, and organizational leadership.
               </p>
             </div>
           </article>
@@ -2685,12 +2697,12 @@
           <article class="timeline-item reveal">
             <div class="timeline-stage">
               <span class="stage-badge">Employment</span>
-              <p class="stage-context">System High Corporation</p>
+              <p class="stage-context">System High Corporation<br />June 2025 – Present<br />Supported F-35 Joint Program Office</p>
             </div>
             <div class="timeline-body">
               <h3>Insider Threat Program Manager</h3>
               <p>
-                Program leadership spanning cross-functional coordination, enterprise risk management, security operations, stakeholder engagement, and organizational resilience.
+                Established the program baseline and governance structure, and delivered enterprise security training for more than 900 personnel across seven locations.
               </p>
             </div>
           </article>
@@ -2698,12 +2710,12 @@
           <article class="timeline-item reveal">
             <div class="timeline-stage">
               <span class="stage-badge">Employment</span>
-              <p class="stage-context">Tatitlek<br />Supported Defense Innovation Unit</p>
+              <p class="stage-context">The Tatitlek Corporation<br />April 2025 – June 2025<br />Supported Defense Innovation Unit</p>
             </div>
             <div class="timeline-body">
               <h3>Program Manager</h3>
               <p>
-                Program execution, innovation initiatives, stakeholder management, and cross-functional coordination in support of technology-focused organizational objectives.
+                Directed innovation bootcamps for Department of Defense organizations and equipped cross-functional teams with AI tools to address mission challenges.
               </p>
             </div>
           </article>
@@ -2711,12 +2723,12 @@
           <article class="timeline-item reveal">
             <div class="timeline-stage">
               <span class="stage-badge">Employment</span>
-              <p class="stage-context">General Dynamics Information Technology<br />Supported CISA</p>
+              <p class="stage-context">General Dynamics Information Technology<br />July 2023 – April 2025<br />Supported CISA</p>
             </div>
             <div class="timeline-body">
               <h3>Cyber Exercise Planner</h3>
               <p>
-                Cybersecurity preparedness, exercise design, scenario development, stakeholder coordination, operational resilience, and organizational readiness.
+                Supported cybersecurity exercises and program evaluations for government and private organizations, including more than 100 exercises involving more than 5,000 participants.
               </p>
             </div>
           </article>
@@ -2724,12 +2736,12 @@
           <article class="timeline-item reveal">
             <div class="timeline-stage">
               <span class="stage-badge">Employment</span>
-              <p class="stage-context">ManTech</p>
+              <p class="stage-context">ManTech International<br />November 2018 – July 2023<br />Supported Diplomatic Security Service</p>
             </div>
             <div class="timeline-body">
-              <h3>Diplomatic Security Command Center</h3>
+              <h3>Data Manager / Geospatial Tracking Specialist</h3>
               <p>
-                Supported operational coordination, security operations, situational awareness, and mission-critical environments.
+                Led technology project delivery and global operational support, coordinating with embassy teams on overseas missions.
               </p>
             </div>
           </article>
@@ -2737,12 +2749,12 @@
           <article class="timeline-item reveal">
             <div class="timeline-stage">
               <span class="stage-badge">Military Service</span>
-              <p class="stage-context">United States Marine Corps</p>
+              <p class="stage-context">United States Marine Corps<br />January 2013 – October 2018</p>
             </div>
             <div class="timeline-body">
-              <h3>Marine Security Guard &amp; Cyber Network Operator</h3>
+              <h3>Operations Manager, Cyber Network Operator, and Assistant Detachment Commander</h3>
               <p>
-                Foundation in cybersecurity, international operations, leadership, operational discipline, security, and cross-functional execution.
+                Led training, operations, and administrative support for Marine Security Guard students and graduates preparing for overseas diplomatic assignments.
               </p>
             </div>
           </article>
@@ -2777,17 +2789,17 @@
               <li class="credential-item">
                 <span class="credential-type">Graduate &middot; Candidate</span>
                 <h4>Global STEM MBA Candidate</h4>
-                <p>George Washington University · Expected graduation May 2027</p>
+                <p>George Washington University · Master of Business Administration · Expected May 2027</p>
               </li>
               <li class="credential-item">
                 <span class="credential-type">Graduate Degree</span>
                 <h4>Master's Degree in International Relations</h4>
-                <p>Global affairs, geopolitical analysis, and strategic context</p>
+                <p>Troy University</p>
               </li>
               <li class="credential-item">
                 <span class="credential-type">Undergraduate Degree</span>
                 <h4>Bachelor's Degree in Middle East and Muslim Studies</h4>
-                <p>Regional studies, cultural analysis, and international perspective</p>
+                <p>University of Iowa · Minor in Arabic</p>
               </li>
             </ul>
           </div>
@@ -2807,7 +2819,7 @@
               <li class="credential-item">
                 <span class="credential-type">Certification</span>
                 <h4>Project Management Professional (PMP)</h4>
-                <p>PMP-certified program manager leading cross-functional initiatives and business strategy</p>
+                <p>Certified 2024 · Program leadership and cross-functional execution</p>
               </li>
               <li class="credential-item">
                 <span class="credential-type">Domain Expertise</span>
@@ -2816,7 +2828,7 @@
               </li>
               <li class="credential-item">
                 <span class="credential-type">Service</span>
-                <h4>Marine Security Guard &amp; Cyber Network Operator</h4>
+                <h4>Operations Manager, Cyber Network Operator, and Assistant Detachment Commander</h4>
                 <p>United States Marine Corps · Leadership, security, and operational discipline</p>
               </li>
             </ul>
