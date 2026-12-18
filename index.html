@@ -3,45 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trey Christensen | Portfolio</title>
+  <title>Trey Christensen | Technology Leadership, Cybersecurity &amp; Strategy</title>
   <meta
     name="description"
-    content="Personal portfolio of Trey Christensen — U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University."
+    content="Executive portfolio of Trey Christensen — U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --navy-950: #071426;
-      --navy-900: #0b1f3a;
-      --navy-800: #112d52;
-      --navy-700: #1a4073;
-      --navy-600: #255494;
-      --navy-100: #e8eff8;
-      --navy-50: #f4f7fb;
+      /* Palette: Deep Navy, Charcoal, Warm White, Subtle Teal */
+      --navy-950: #071120;
+      --navy-900: #0c1b33;
+      --navy-800: #13294b;
+      --navy-700: #1c3a66;
 
-      --white: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border-subtle: #dce5f0;
+      --charcoal-900: #1a212c;
+      --charcoal-800: #293241;
+      --charcoal-600: #4c5768;
+      --charcoal-500: #667385;
 
+      --warm-white: #faf9f6;
+      --warm-surface: #f3f1ec;
+      --pure-white: #ffffff;
+      --border-warm: #e4e1d8;
+      --border-strong: #d2cec2;
+
+      --teal-700: #0f6b66;
+      --teal-600: #14807a;
+      --teal-400: #49b6ae;
+      --teal-100: #e3f3f1;
+      --teal-border: rgba(20, 128, 122, 0.22);
+
+      /* Typography */
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --nav-height: 72px;
-      --max-width: 1100px;
-      --radius-sm: 8px;
+      /* Layout & Elevation */
+      --nav-height: 76px;
+      --max-width: 1140px;
+      --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-      --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05);
-      --shadow-md: 0 10px 30px rgba(11, 31, 58, 0.08);
-      --shadow-lg: 0 18px 42px rgba(11, 31, 58, 0.14);
-      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-card: 0 2px 6px rgba(12, 27, 51, 0.04), 0 12px 28px rgba(12, 27, 51, 0.05);
+      --shadow-elevated: 0 16px 40px rgba(12, 27, 51, 0.1);
+      --shadow-portrait: 0 24px 56px rgba(7, 17, 32, 0.42);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *,
@@ -60,9 +72,9 @@
 
     body {
       font-family: var(--font-sans);
-      color: var(--text-primary);
-      background-color: var(--white);
-      line-height: 1.65;
+      color: var(--charcoal-900);
+      background-color: var(--warm-white);
+      line-height: 1.7;
       font-size: 1rem;
       overflow-x: hidden;
     }
@@ -81,7 +93,7 @@
       width: 100%;
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 28px;
     }
 
     /* Sticky Navigation */
@@ -90,16 +102,18 @@
       top: 0;
       z-index: 1000;
       height: var(--nav-height);
-      background-color: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(11, 31, 58, 0.08);
-      transition: box-shadow var(--transition), background-color var(--transition);
+      background-color: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 33, 44, 0.07);
+      transition: background-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out),
+        border-color 0.25s var(--ease-out);
     }
 
     .navbar.scrolled {
-      background-color: rgba(255, 255, 255, 0.98);
-      box-shadow: 0 6px 20px rgba(11, 31, 58, 0.07);
+      background-color: rgba(250, 249, 246, 0.98);
+      border-bottom-color: var(--border-warm);
+      box-shadow: 0 8px 24px rgba(12, 27, 51, 0.06);
     }
 
     .nav-inner {
@@ -111,59 +125,80 @@
     }
 
     .brand {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.125rem;
-      color: var(--navy-900);
-      letter-spacing: -0.02em;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      color: var(--navy-900);
     }
 
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+    .brand-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
       background-color: var(--navy-900);
-      color: var(--white);
-      font-size: 0.85rem;
+      color: var(--warm-white);
+      font-family: var(--font-serif);
       font-weight: 700;
-      letter-spacing: 0.02em;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      border: 1px solid rgba(73, 182, 174, 0.35);
       flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
     }
 
     .nav-links {
       list-style: none;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .nav-links a {
+      position: relative;
       display: inline-block;
       padding: 8px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.9375rem;
+      font-size: 0.9125rem;
       font-weight: 500;
-      color: var(--text-secondary);
-      transition: color var(--transition), background-color var(--transition);
+      color: var(--charcoal-600);
+      transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      background-color: var(--teal-600);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s var(--ease-out);
     }
 
     .nav-links a:hover,
     .nav-links a:focus-visible {
       color: var(--navy-900);
-      background-color: var(--navy-50);
       outline: none;
     }
 
     .nav-links a.active {
       color: var(--navy-900);
-      background-color: var(--navy-100);
       font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
     }
 
     .nav-toggle {
@@ -172,27 +207,27 @@
       justify-content: center;
       width: 42px;
       height: 42px;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
-      background-color: var(--white);
+      background-color: var(--pure-white);
       color: var(--navy-900);
       cursor: pointer;
-      transition: background-color var(--transition), border-color var(--transition);
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
     }
 
     .nav-toggle:hover,
     .nav-toggle:focus-visible {
-      background-color: var(--navy-50);
-      border-color: var(--navy-700);
+      background-color: var(--warm-surface);
+      border-color: var(--navy-900);
       outline: none;
     }
 
-    /* Hero Section */
+    /* Two-Column Executive Hero */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
-      color: var(--white);
-      padding: 96px 0 104px;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 56%, var(--navy-800) 100%);
+      color: var(--warm-white);
+      padding: 96px 0 108px;
       overflow: hidden;
     }
 
@@ -201,52 +236,87 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 85% 20%, rgba(37, 84, 148, 0.35), transparent 48%),
-        radial-gradient(circle at 12% 90%, rgba(26, 64, 115, 0.28), transparent 45%);
+        radial-gradient(circle at 82% 18%, rgba(73, 182, 174, 0.14), transparent 44%),
+        radial-gradient(circle at 8% 88%, rgba(28, 58, 102, 0.42), transparent 48%);
       pointer-events: none;
     }
 
-    .hero-content {
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(73, 182, 174, 0.45) 50%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-grid {
       position: relative;
-      max-width: 760px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 350px);
+      gap: 56px;
+      align-items: center;
     }
 
     .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.8125rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #b7d0f2;
-      background-color: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 5.2vw, 3.75rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      color: var(--white);
+      color: var(--teal-400);
       margin-bottom: 22px;
     }
 
-    .hero-lead {
-      font-size: clamp(1.0625rem, 2vw, 1.25rem);
-      line-height: 1.7;
-      color: #d8e5f7;
-      max-width: 670px;
+    .hero-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--teal-400);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.75rem, 5.2vw, 4.15rem);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      color: var(--pure-white);
+      margin-bottom: 22px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.125rem, 2vw, 1.3rem);
+      font-weight: 500;
+      color: #e6edf6;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    .hero-summary {
+      font-size: 1.0125rem;
+      line-height: 1.75;
+      color: #b9c7da;
+      max-width: 580px;
       margin-bottom: 36px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 14px;
+      margin-bottom: 40px;
     }
 
     .btn {
@@ -257,328 +327,648 @@
       padding: 13px 24px;
       border-radius: var(--radius-sm);
       font-family: var(--font-sans);
-      font-size: 0.95rem;
+      font-size: 0.9375rem;
       font-weight: 600;
-      transition: transform var(--transition), background-color var(--transition),
-        color var(--transition), border-color var(--transition), box-shadow var(--transition);
+      letter-spacing: 0.005em;
+      transition: transform 0.25s var(--ease-out), background-color 0.25s var(--ease-out),
+        border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
       cursor: pointer;
     }
 
     .btn:focus-visible {
-      outline: 2px solid #93c5fd;
+      outline: 2px solid var(--teal-400);
       outline-offset: 2px;
     }
 
-    .btn-primary {
-      background-color: var(--white);
+    .btn-light {
+      background-color: var(--warm-white);
       color: var(--navy-900);
-      box-shadow: 0 6px 18px rgba(7, 20, 38, 0.22);
+      box-shadow: 0 8px 22px rgba(7, 17, 32, 0.28);
     }
 
-    .btn-primary:hover {
-      background-color: var(--navy-50);
+    .btn-light:hover {
+      background-color: var(--pure-white);
       transform: translateY(-2px);
     }
 
-    .btn-outline-light {
+    .btn-ghost {
       background-color: transparent;
-      color: var(--white);
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: var(--warm-white);
+      border: 1px solid rgba(250, 249, 246, 0.28);
     }
 
-    .btn-outline-light:hover {
-      background-color: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.6);
+    .btn-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(73, 182, 174, 0.65);
       transform: translateY(-2px);
     }
 
-    .btn-navy {
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-pillar {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #c8d5e6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .hero-pillar::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--teal-400);
+      flex-shrink: 0;
+    }
+
+    /* Hero Headshot Frame */
+    .hero-portrait-col {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: -14px -14px 14px 14px;
+      border: 1px solid rgba(73, 182, 174, 0.32);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+    }
+
+    .portrait-card {
+      position: relative;
+      z-index: 1;
+      background-color: var(--navy-800);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-portrait);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
       background-color: var(--navy-900);
-      color: var(--white);
-      box-shadow: 0 6px 18px rgba(11, 31, 58, 0.16);
     }
 
-    .btn-navy:hover {
-      background-color: var(--navy-700);
-      transform: translateY(-2px);
+    .portrait-caption {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px 6px 4px;
+      font-size: 0.875rem;
+      color: #c8d5e6;
     }
 
-    /* Section Base */
+    .portrait-caption strong {
+      color: var(--pure-white);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .portrait-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal-400);
+      line-height: 1.4;
+    }
+
+    /* Section Architecture */
     section[id] {
       scroll-margin-top: calc(var(--nav-height) + 12px);
     }
 
     .section {
-      padding: 88px 0;
+      padding: 108px 0;
     }
 
-    .section-tinted {
-      background-color: var(--navy-50);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
+    .section-surface {
+      background-color: var(--warm-surface);
+      border-top: 1px solid var(--border-warm);
+      border-bottom: 1px solid var(--border-warm);
     }
 
     .section-header {
-      max-width: 660px;
-      margin-bottom: 48px;
+      max-width: 700px;
+      margin-bottom: 56px;
     }
 
-    .section-label {
-      display: inline-block;
-      font-size: 0.8125rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--navy-700);
-      margin-bottom: 10px;
+      color: var(--teal-700);
+      margin-bottom: 14px;
+    }
+
+    .section-kicker::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background-color: var(--teal-600);
+      opacity: 0.55;
     }
 
     .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
       color: var(--navy-900);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
-    .section-subtitle {
-      font-size: 1.025rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--charcoal-600);
+      line-height: 1.72;
     }
 
-    /* About Section */
-    .about-grid {
+    /* Executive Profile / About Section */
+    .profile-grid {
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
       gap: 56px;
-      align-items: center;
+      align-items: start;
     }
 
-    .profile-photo-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 300px;
-      margin: 0 auto;
+    .profile-narrative p {
+      color: var(--charcoal-800);
+      font-size: 1.0625rem;
+      line-height: 1.82;
+      margin-bottom: 22px;
     }
 
-    .profile-photo-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 14px -14px -14px 14px;
-      border: 2px solid var(--navy-100);
-      border-radius: var(--radius-lg);
-      z-index: 0;
-      pointer-events: none;
+    .profile-narrative p:last-child {
+      margin-bottom: 0;
     }
 
-    .profile-photo {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: var(--radius-lg);
-      border: 4px solid var(--white);
-      box-shadow: var(--shadow-md);
-      background-color: var(--navy-100);
-    }
-
-    .about-text p {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      line-height: 1.78;
-      margin-bottom: 18px;
-    }
-
-    .about-text p:last-of-type {
-      margin-bottom: 26px;
-    }
-
-    .focus-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .focus-tag {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--navy-800);
-      background-color: var(--navy-50);
-      border: 1px solid var(--border-subtle);
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    /* Projects Section */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .project-card {
-      background-color: var(--white);
-      border: 1px solid var(--border-subtle);
-      border-top: 4px solid var(--navy-900);
+    .pillars-panel {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
       border-radius: var(--radius-md);
-      padding: 30px 28px;
-      box-shadow: var(--shadow-sm);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pillars-panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .pillar-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      gap: 16px;
     }
 
-    .project-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-top-color: var(--navy-600);
-    }
-
-    .project-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background-color: var(--navy-50);
-      border: 1px solid var(--navy-100);
-      color: var(--navy-800);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .project-category {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--navy-600);
-      margin-bottom: 8px;
-    }
-
-    .project-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 12px;
-      letter-spacing: -0.015em;
-    }
-
-    .project-card p {
-      color: var(--text-secondary);
-      font-size: 0.9625rem;
-      line-height: 1.65;
-    }
-
-    /* Qualifications Section */
-    .qualifications-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-    }
-
-    .qual-card {
-      background-color: var(--white);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 28px;
+    .pillar-item {
       display: flex;
       align-items: flex-start;
-      gap: 18px;
-      box-shadow: var(--shadow-sm);
-      transition: border-color var(--transition), box-shadow var(--transition);
+      gap: 14px;
     }
 
-    .qual-card:hover {
-      border-color: #b8cbe3;
-      box-shadow: var(--shadow-md);
+    .pillar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--teal-600);
+      margin-top: 9px;
+      flex-shrink: 0;
     }
 
-    .qual-icon {
-      width: 44px;
-      height: 44px;
+    .pillar-item h3 {
+      font-size: 0.975rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .pillar-item p {
+      font-size: 0.8875rem;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+    }
+
+    /* Case-Study Projects Grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .case-card {
+      position: relative;
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 36px 34px 32px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
+        border-color 0.3s var(--ease-out);
+    }
+
+    .case-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 34px;
+      right: 34px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy-900) 0%, var(--teal-600) 100%);
+      border-radius: 0 0 3px 3px;
+      opacity: 0.88;
+      transition: left 0.3s var(--ease-out), right 0.3s var(--ease-out);
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .case-card:hover::before {
+      left: 0;
+      right: 0;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .case-number {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--charcoal-500);
+    }
+
+    .case-icon {
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
-      background-color: var(--navy-900);
-      color: var(--white);
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      color: var(--navy-900);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .qual-label {
+    .case-domain {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 10px;
+    }
+
+    .case-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    .case-desc {
+      color: var(--charcoal-600);
+      font-size: 0.975rem;
+      line-height: 1.72;
+      margin-bottom: 26px;
+      flex-grow: 1;
+    }
+
+    .case-meta {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-warm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .case-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--charcoal-800);
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Professional Experience Timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-left: 34px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        var(--teal-600) 0%,
+        var(--border-strong) 45%,
+        var(--border-warm) 100%
+      );
+    }
+
+    .timeline-item {
+      position: relative;
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 34px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--warm-white);
+      border: 3px solid var(--navy-900);
+      box-shadow: 0 0 0 4px var(--warm-white);
+    }
+
+    .timeline-item.is-current::before {
+      border-color: var(--teal-600);
+      background-color: var(--teal-600);
+    }
+
+    .timeline-stage {
+      padding-top: 2px;
+    }
+
+    .stage-badge {
       display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--navy-800);
+      background-color: var(--warm-surface);
+      border: 1px solid var(--border-warm);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item.is-current .stage-badge {
+      color: var(--teal-700);
+      background-color: var(--teal-100);
+      border-color: var(--teal-border);
+    }
+
+    .stage-context {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--charcoal-500);
+      line-height: 1.5;
+    }
+
+    .timeline-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .timeline-body p {
+      font-size: 0.9625rem;
+      color: var(--charcoal-600);
+      line-height: 1.7;
+    }
+
+    /* Education & Qualifications Two-Column Layout */
+    .credentials-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .credential-group {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 36px 34px;
+      box-shadow: var(--shadow-card);
+      height: 100%;
+    }
+
+    .credential-group-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .group-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--navy-900);
+      color: var(--warm-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .group-icon.accent {
+      background-color: var(--teal-700);
+    }
+
+    .credential-group-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      letter-spacing: -0.01em;
+    }
+
+    .credential-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .credential-item {
+      padding-left: 16px;
+      border-left: 2px solid var(--border-warm);
+      transition: border-color 0.25s var(--ease-out);
+    }
+
+    .credential-item:hover {
+      border-left-color: var(--teal-600);
+    }
+
+    .credential-type {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--navy-600);
+      color: var(--teal-700);
       margin-bottom: 4px;
     }
 
-    .qual-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--navy-900);
+    .credential-item h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--charcoal-900);
+      line-height: 1.38;
       margin-bottom: 4px;
-      line-height: 1.3;
     }
 
-    .qual-card p {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
+    .credential-item p {
+      font-size: 0.9125rem;
+      color: var(--charcoal-600);
       line-height: 1.55;
     }
 
-    /* Contact Section */
-    .contact-card {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
-      color: var(--white);
+    /* Executive Contact Callout */
+    .contact-section {
+      padding: 88px 0 108px;
+    }
+
+    .contact-banner {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--warm-white);
       border-radius: var(--radius-lg);
-      padding: 56px 48px;
+      padding: 60px 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 32px;
-      box-shadow: var(--shadow-lg);
+      gap: 40px;
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+    }
+
+    .contact-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 15%, rgba(73, 182, 174, 0.18), transparent 46%);
+      pointer-events: none;
     }
 
     .contact-copy {
+      position: relative;
       max-width: 580px;
     }
 
-    .contact-copy .section-label {
-      color: #b7d0f2;
+    .contact-copy .section-kicker {
+      color: var(--teal-400);
+    }
+
+    .contact-copy .section-kicker::after {
+      background-color: var(--teal-400);
     }
 
     .contact-copy .section-title {
-      color: var(--white);
+      color: var(--pure-white);
       margin-bottom: 12px;
     }
 
     .contact-copy p {
-      color: #d8e5f7;
+      color: #c5d3e5;
       font-size: 1.025rem;
-      line-height: 1.68;
+      line-height: 1.72;
     }
 
     .contact-action {
+      position: relative;
       flex-shrink: 0;
     }
 
     /* Footer */
     .footer {
       background-color: var(--navy-950);
-      color: #b5c7df;
-      padding: 32px 0;
-      font-size: 0.9rem;
+      color: #9fb0c7;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 34px 0;
+      font-size: 0.8875rem;
     }
 
     .footer-inner {
@@ -592,24 +982,23 @@
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
     }
 
     .footer a {
-      color: #d8e5f7;
-      transition: color var(--transition);
+      color: #d6e1f0;
+      transition: color 0.2s var(--ease-out);
     }
 
     .footer a:hover {
-      color: var(--white);
+      color: var(--teal-400);
     }
 
-    /* Subtle Fade-In Reveal */
+    /* Restrained Fade-In Animations */
     .js-reveal .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
     }
 
     .js-reveal .reveal.is-visible {
@@ -618,11 +1007,11 @@
     }
 
     .reveal-delay-1 {
-      transition-delay: 0.08s;
+      transition-delay: 0.07s;
     }
 
     .reveal-delay-2 {
-      transition-delay: 0.16s;
+      transition-delay: 0.14s;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -637,31 +1026,52 @@
       }
 
       .btn,
-      .project-card,
-      .qual-card {
+      .case-card,
+      .case-card::before,
+      .timeline-item,
+      .nav-links a::after {
         transition: none;
       }
     }
 
-    /* Responsive Layout */
-    @media (max-width: 960px) {
-      .about-grid {
-        grid-template-columns: 240px 1fr;
-        gap: 36px;
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
       }
 
-      .projects-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .hero-portrait-col {
+        justify-content: flex-start;
       }
 
-      .contact-card {
+      .portrait-frame {
+        max-width: 300px;
+      }
+
+      .profile-grid,
+      .credentials-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .contact-banner {
         flex-direction: column;
         align-items: flex-start;
-        padding: 44px 36px;
+        padding: 48px 36px;
       }
     }
 
     @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
       .nav-toggle {
         display: inline-flex;
       }
@@ -671,12 +1081,12 @@
         top: var(--nav-height);
         left: 0;
         right: 0;
-        background-color: var(--white);
-        border-bottom: 1px solid var(--border-subtle);
-        box-shadow: 0 12px 24px rgba(11, 31, 58, 0.08);
+        background-color: var(--warm-white);
+        border-bottom: 1px solid var(--border-warm);
+        box-shadow: 0 14px 28px rgba(12, 27, 51, 0.09);
         flex-direction: column;
         align-items: stretch;
-        padding: 12px 24px 20px;
+        padding: 12px 20px 20px;
         gap: 4px;
         display: none;
       }
@@ -689,29 +1099,78 @@
         padding: 12px 14px;
       }
 
+      .nav-links a::after {
+        left: 14px;
+        right: auto;
+        width: 28px;
+      }
+
       .hero {
-        padding: 72px 0 80px;
+        padding: 68px 0 76px;
+      }
+
+      .hero-portrait-col {
+        justify-content: center;
+      }
+
+      .portrait-frame {
+        max-width: 300px;
+      }
+
+      .portrait-frame::before {
+        inset: -10px -10px 10px 10px;
       }
 
       .section {
-        padding: 68px 0;
+        padding: 76px 0;
       }
 
-      .about-grid {
+      .section-header {
+        margin-bottom: 40px;
+      }
+
+      .case-grid {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 22px;
       }
 
-      .profile-photo-wrap {
-        max-width: 240px;
+      .case-card {
+        padding: 28px 24px 26px;
       }
 
-      .projects-grid,
-      .qualifications-grid {
-        grid-template-columns: 1fr;
+      .case-card::before {
+        left: 24px;
+        right: 24px;
       }
 
-      .contact-card {
+      .timeline {
+        padding-left: 26px;
+      }
+
+      .timeline::before {
+        left: 6px;
+      }
+
+      .timeline-item {
+        padding: 24px 22px;
+      }
+
+      .timeline-item::before {
+        left: -26px;
+        top: 28px;
+        width: 14px;
+        height: 14px;
+      }
+
+      .credential-group {
+        padding: 28px 24px;
+      }
+
+      .contact-section {
+        padding: 64px 0 76px;
+      }
+
+      .contact-banner {
         padding: 36px 24px;
       }
     }
@@ -722,8 +1181,8 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Trey Christensen Home">
-        <span class="brand-mark" aria-hidden="true">TC</span>
-        <span>Trey Christensen</span>
+        <span class="brand-monogram" aria-hidden="true">TC</span>
+        <span class="brand-name">Trey Christensen</span>
       </a>
 
       <button
@@ -743,9 +1202,10 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#about">About</a></li>
+          <li><a href="#profile">Profile</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#qualifications">Qualifications</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#qualifications">Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -753,192 +1213,367 @@
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Two-Column Executive Hero -->
     <section class="hero" aria-label="Introduction">
       <div class="container">
-        <div class="hero-content reveal">
-          <span class="hero-eyebrow">Program Management &middot; Cybersecurity &middot; Global STEM MBA Candidate</span>
-          <h1>Trey Christensen</h1>
-          <p class="hero-lead">
-            U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University — combining technology, operational resilience, cross-functional leadership, and business strategy to solve complex business challenges.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Projects</a>
-            <a href="#about" class="btn btn-outline-light">About Me</a>
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <span class="hero-eyebrow">Technology Leadership &middot; Strategy &middot; Resilience</span>
+            <h1>Trey Christensen</h1>
+            <p class="hero-tagline">
+              Uniting technology leadership, cybersecurity, operational resilience, and business strategy to help organizations navigate complexity and AI innovation.
+            </p>
+            <p class="hero-summary">
+              U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-light">View Case Studies</a>
+              <a href="#experience" class="btn btn-ghost">Experience Timeline</a>
+            </div>
+
+            <div class="hero-pillars" aria-label="Core Focus Areas">
+              <span class="hero-pillar">Technology Leadership</span>
+              <span class="hero-pillar">Business Strategy</span>
+              <span class="hero-pillar">Cybersecurity</span>
+              <span class="hero-pillar">Operational Resilience</span>
+              <span class="hero-pillar">AI Innovation</span>
+            </div>
+          </div>
+
+          <div class="hero-portrait-col reveal reveal-delay-1">
+            <figure class="portrait-frame">
+              <div class="portrait-card">
+                <img
+                  src="https://github.com/treywchristensen.png"
+                  alt="Professional portrait of Trey Christensen"
+                  class="portrait-img"
+                  width="350"
+                  height="350"
+                />
+                <figcaption class="portrait-caption">
+                  <span><strong>Trey Christensen</strong></span>
+                  <span class="portrait-badge">PMP &middot; STEM MBA Candidate</span>
+                </figcaption>
+              </div>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Me Section -->
-    <section class="section" id="about" aria-labelledby="about-heading">
+    <!-- Executive Profile / About Section -->
+    <section class="section" id="profile" aria-labelledby="profile-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">About Me</span>
-          <h2 class="section-title" id="about-heading">Leadership at the Intersection of Technology &amp; Strategy</h2>
+          <span class="section-kicker">01 / Executive Profile</span>
+          <h2 class="section-title" id="profile-heading">Bridging Technical Execution and Strategic Leadership</h2>
         </div>
 
-        <div class="about-grid">
-          <div class="profile-photo-wrap reveal">
-            <img
-              src="https://github.com/treywchristensen.png"
-              alt="Portrait of Trey Christensen"
-              class="profile-photo"
-              width="300"
-              height="300"
-            />
-          </div>
-
-          <div class="about-text reveal reveal-delay-1">
+        <div class="profile-grid">
+          <div class="profile-narrative reveal">
             <p>
-              I am a U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University. My experience combines technology, operational resilience, cross-functional leadership, and business strategy.
+              I am a U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University. My background combines technology, operational resilience, cross-functional leadership, and business strategy.
             </p>
             <p>
-              I am particularly interested in artificial intelligence, innovation, and helping organizations solve complex business challenges.
+              Across defense, cybersecurity, and graduate business initiatives, my work centers on helping organizations evaluate emerging technologies, strengthen preparedness, and solve complex business challenges through disciplined leadership and thoughtful execution.
             </p>
-
-            <div class="focus-tags" aria-label="Areas of focus">
-              <span class="focus-tag">Technology</span>
-              <span class="focus-tag">Operational Resilience</span>
-              <span class="focus-tag">Cross-Functional Leadership</span>
-              <span class="focus-tag">Business Strategy</span>
-              <span class="focus-tag">Artificial Intelligence</span>
-              <span class="focus-tag">Innovation</span>
-            </div>
+            <p>
+              I am particularly interested in artificial intelligence, innovation, and designing resilient strategies that translate technical capability into durable organizational value.
+            </p>
           </div>
+
+          <aside class="pillars-panel reveal reveal-delay-1" aria-label="Leadership Focus Areas">
+            <div class="pillars-panel-title">Core Leadership Pillars</div>
+            <ul class="pillar-list">
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Technology Leadership</h3>
+                  <p>Aligning technical initiatives and cross-functional teams with clear strategic direction.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Business Strategy</h3>
+                  <p>Evaluating organizational challenges through disciplined analytical and commercial frameworks.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Cybersecurity &amp; Operational Resilience</h3>
+                  <p>Strengthening preparedness and organizational continuity in complex operating environments.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>AI Innovation</h3>
+                  <p>Exploring practical applications of generative and analytical AI across workflows and decision-making.</p>
+                </div>
+              </li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
-    <section class="section section-tinted" id="projects" aria-labelledby="projects-heading">
+    <!-- Case-Study Projects Section -->
+    <section class="section section-surface" id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">Selected Work</span>
-          <h2 class="section-title" id="projects-heading">Projects</h2>
-          <p class="section-subtitle">
-            Initiatives exploring artificial intelligence, digital innovation, and analytical workflows across industries.
+          <span class="section-kicker">02 / Selected Initiatives</span>
+          <h2 class="section-title" id="projects-heading">Projects &amp; Case Studies</h2>
+          <p class="section-lead">
+            Concept development and applied initiatives spanning generative AI, digital customer engagement, financial analysis, and cybersecurity preparedness.
           </p>
         </div>
 
-        <div class="projects-grid">
-          <article class="project-card reveal">
-            <div class="project-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 6v12"></path>
-                <path d="M6 12h12"></path>
-                <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-              </svg>
+        <div class="case-grid">
+          <article class="case-card reveal">
+            <div class="case-top">
+              <span class="case-number">CASE STUDY 01</span>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6v12"></path>
+                  <path d="M6 12h12"></path>
+                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                </svg>
+              </div>
             </div>
-            <span class="project-category">Healthcare &amp; Generative AI</span>
+            <span class="case-domain">Generative AI in Healthcare</span>
             <h3>MedNexus</h3>
-            <p>Generative AI for healthcare workflows.</p>
+            <p class="case-desc">
+              Exploring generative AI for healthcare workflows — examining how modern AI capabilities can support complex clinical and operational processes while addressing real-world organizational needs.
+            </p>
+            <div class="case-meta" aria-label="MedNexus themes">
+              <span class="case-tag">Generative AI</span>
+              <span class="case-tag">Healthcare Workflows</span>
+              <span class="case-tag">AI Innovation</span>
+            </div>
           </article>
 
-          <article class="project-card reveal reveal-delay-1">
-            <div class="project-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3l2.6 5.26L20 9.04l-4 3.9.94 5.52L12 15.85l-4.94 2.61.94-5.52-4-3.9 5.4-.78L12 3z"></path>
-              </svg>
+          <article class="case-card reveal reveal-delay-1">
+            <div class="case-top">
+              <span class="case-number">CASE STUDY 02</span>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l2.6 5.26L20 9.04l-4 3.9.94 5.52L12 15.85l-4.94 2.61.94-5.52-4-3.9 5.4-.78L12 3z"></path>
+                </svg>
+              </div>
             </div>
-            <span class="project-category">Digital Engagement</span>
+            <span class="case-domain">Customer Engagement &amp; Digital Innovation</span>
             <h3>Hershey Experience</h3>
-            <p>Innovative digital customer engagement concepts.</p>
+            <p class="case-desc">
+              Innovative digital customer engagement concepts focused on reimagining how brands connect with customers through thoughtful digital experiences and strategic innovation.
+            </p>
+            <div class="case-meta" aria-label="Hershey Experience themes">
+              <span class="case-tag">Customer Engagement</span>
+              <span class="case-tag">Digital Innovation</span>
+              <span class="case-tag">Business Strategy</span>
+            </div>
           </article>
 
-          <article class="project-card reveal reveal-delay-2">
-            <div class="project-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"></path>
-                <path d="M7 15l4-4 3 3 5-6"></path>
-              </svg>
+          <article class="case-card reveal">
+            <div class="case-top">
+              <span class="case-number">CASE STUDY 03</span>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 15l4-4 3 3 5-6"></path>
+                </svg>
+              </div>
             </div>
-            <span class="project-category">Financial Analysis &amp; AI</span>
+            <span class="case-domain">AI-Assisted Financial Analysis &amp; Reporting</span>
             <h3>AI Market Analyst</h3>
-            <p>AI-assisted financial portfolio analysis.</p>
+            <p class="case-desc">
+              AI-assisted financial portfolio analysis and reporting — investigating how artificial intelligence can enhance analytical clarity, portfolio evaluation, and structured decision support.
+            </p>
+            <div class="case-meta" aria-label="AI Market Analyst themes">
+              <span class="case-tag">Portfolio Analysis</span>
+              <span class="case-tag">AI Reporting</span>
+              <span class="case-tag">Decision Support</span>
+            </div>
+          </article>
+
+          <article class="case-card reveal reveal-delay-1">
+            <div class="case-top">
+              <span class="case-number">CASE STUDY 04</span>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="case-domain">Exercise Design &amp; Preparedness</span>
+            <h3>Cyber Resilience</h3>
+            <p class="case-desc">
+              Cybersecurity exercise design and organizational preparedness concepts aimed at strengthening readiness, cross-functional coordination, and operational resilience against disruption.
+            </p>
+            <div class="case-meta" aria-label="Cyber Resilience themes">
+              <span class="case-tag">Cybersecurity</span>
+              <span class="case-tag">Exercise Design</span>
+              <span class="case-tag">Operational Resilience</span>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Education & Professional Qualifications Section -->
-    <section class="section" id="qualifications" aria-labelledby="qualifications-heading">
+    <!-- Professional Experience Timeline -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-label">Background</span>
-          <h2 class="section-title" id="qualifications-heading">Education &amp; Professional Qualifications</h2>
-          <p class="section-subtitle">
-            Academic training, certification, and operational experience informing my work.
+          <span class="section-kicker">03 / Career Progression</span>
+          <h2 class="section-title" id="experience-heading">Professional Experience Timeline</h2>
+          <p class="section-lead">
+            A trajectory grounded in military leadership, cybersecurity, program management, and executive business education.
           </p>
         </div>
 
-        <div class="qualifications-grid">
-          <div class="qual-card reveal">
-            <div class="qual-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
-                <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
-              </svg>
+        <div class="timeline">
+          <article class="timeline-item is-current reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Current</span>
+              <p class="stage-context">George Washington University</p>
             </div>
-            <div>
-              <span class="qual-label">Education</span>
-              <h3>Global STEM MBA Candidate</h3>
-              <p>George Washington University</p>
+            <div class="timeline-body">
+              <h3>Global STEM MBA Studies</h3>
+              <p>
+                Pursuing the Global STEM MBA at George Washington University, integrating business strategy, analytical problem-solving, artificial intelligence, and innovation to address complex organizational challenges.
+              </p>
             </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Leadership</span>
+              <p class="stage-context">PMP-Certified Program Manager</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Program Management Experience</h3>
+              <p>
+                Applying structured program management and cross-functional leadership to coordinate complex initiatives, bridge technical and business stakeholders, and drive strategic execution.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Technology</span>
+              <p class="stage-context">Cybersecurity Professional</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Cybersecurity Background</h3>
+              <p>
+                Building deep experience in cybersecurity and operational resilience — strengthening organizational preparedness, technology reliability, and security-minded decision-making.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Foundation</span>
+              <p class="stage-context">U.S. Marine Corps Veteran</p>
+            </div>
+            <div class="timeline-body">
+              <h3>U.S. Marine Corps Service</h3>
+              <p>
+                Developed a foundation in cross-functional leadership, operational resilience, and disciplined execution in demanding environments through service in the United States Marine Corps.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Qualifications Section -->
+    <section class="section section-surface" id="qualifications" aria-labelledby="qualifications-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 / Credentials</span>
+          <h2 class="section-title" id="qualifications-heading">Education &amp; Qualifications</h2>
+          <p class="section-lead">
+            Academic foundation and professional credentials spanning business, international affairs, program management, and cybersecurity.
+          </p>
+        </div>
+
+        <div class="credentials-layout">
+          <div class="credential-group reveal">
+            <div class="credential-group-header">
+              <div class="group-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                  <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+                </svg>
+              </div>
+              <h3>Education</h3>
+            </div>
+
+            <ul class="credential-list">
+              <li class="credential-item">
+                <span class="credential-type">Graduate &middot; Candidate</span>
+                <h4>Global STEM MBA Candidate</h4>
+                <p>George Washington University</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Graduate Degree</span>
+                <h4>Master's Degree in International Relations</h4>
+                <p>Global affairs, geopolitical analysis, and strategic context</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Undergraduate Degree</span>
+                <h4>Bachelor's Degree in Middle East and Muslim Studies</h4>
+                <p>Regional studies, cultural analysis, and international perspective</p>
+              </li>
+            </ul>
           </div>
 
-          <div class="qual-card reveal reveal-delay-1">
-            <div class="qual-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="5"></circle>
-                <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"></path>
-              </svg>
+          <div class="credential-group reveal reveal-delay-1">
+            <div class="credential-group-header">
+              <div class="group-icon accent" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="5"></circle>
+                  <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"></path>
+                </svg>
+              </div>
+              <h3>Professional Qualifications</h3>
             </div>
-            <div>
-              <span class="qual-label">Certification</span>
-              <h3>PMP-Certified Program Manager</h3>
-              <p>Program Management &amp; Business Strategy</p>
-            </div>
-          </div>
 
-          <div class="qual-card reveal">
-            <div class="qual-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div>
-              <span class="qual-label">Domain Experience</span>
-              <h3>Cybersecurity Professional</h3>
-              <p>Technology &amp; Operational Resilience</p>
-            </div>
-          </div>
-
-          <div class="qual-card reveal reveal-delay-1">
-            <div class="qual-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <div>
-              <span class="qual-label">Military Service</span>
-              <h3>U.S. Marine Corps Veteran</h3>
-              <p>Cross-Functional Leadership</p>
-            </div>
+            <ul class="credential-list">
+              <li class="credential-item">
+                <span class="credential-type">Certification</span>
+                <h4>Project Management Professional (PMP)</h4>
+                <p>PMP-certified program manager leading cross-functional initiatives and business strategy</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Domain Expertise</span>
+                <h4>Cybersecurity Professional</h4>
+                <p>Technology leadership, cybersecurity preparedness, and operational resilience</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Service</span>
+                <h4>U.S. Marine Corps Veteran</h4>
+                <p>Cross-functional leadership and operational resilience</p>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="section" id="contact" aria-labelledby="contact-heading" style="padding-top: 24px;">
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
       <div class="container">
-        <div class="contact-card reveal">
+        <div class="contact-banner reveal">
           <div class="contact-copy">
-            <span class="section-label">Contact</span>
-            <h2 class="section-title" id="contact-heading">Connect on GitHub</h2>
+            <span class="section-kicker">05 / Connect</span>
+            <h2 class="section-title" id="contact-heading">Explore My Work on GitHub</h2>
             <p>
-              Explore my repositories and ongoing work on GitHub.
+              View repositories, portfolio code, and ongoing technical initiatives directly on GitHub.
             </p>
           </div>
           <div class="contact-action">
@@ -946,7 +1581,7 @@
               href="https://github.com/treywchristensen"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-light"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.48 11.48 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z"></path>
@@ -976,7 +1611,7 @@
         yearEl.textContent = new Date().getFullYear();
       }
 
-      // Sticky navbar shadow on scroll
+      // Sticky navbar state on scroll
       const navbar = document.getElementById("navbar");
       function updateNavbarState() {
         if (!navbar) return;
@@ -1013,7 +1648,7 @@
         });
       }
 
-      // Active navigation link highlighting
+      // Active navigation link tracking
       const sections = Array.from(document.querySelectorAll("main section[id]"));
       function setActiveLink(id) {
         navItems.forEach(function (link) {
@@ -1027,7 +1662,7 @@
         navTicking = false;
         if (sections.length === 0) return;
 
-        const navHeight = navbar ? navbar.offsetHeight : 72;
+        const navHeight = navbar ? navbar.offsetHeight : 76;
         const atBottom =
           window.innerHeight + window.scrollY >=
           document.documentElement.scrollHeight - 24;
@@ -1063,7 +1698,7 @@
       window.addEventListener("scroll", onScrollActiveNav, { passive: true });
       window.addEventListener("resize", onScrollActiveNav, { passive: true });
 
-      // Subtle fade-in reveal animations
+      // Restrained fade-in reveals
       const prefersReducedMotion =
         window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1081,7 +1716,7 @@
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+          { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
         );
 
         revealEls.forEach(function (el) {
