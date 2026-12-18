@@ -3,11 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trey Christensen | Technology Leadership, Cybersecurity &amp; Strategy</title>
+  <title>Trey Christensen | Technology Strategy, AI &amp; Program Leadership</title>
   <meta
     name="description"
-    content="Executive portfolio of Trey Christensen — U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University."
+    content="Trey Christensen is a PMP-certified technology and program leader specializing in AI commercialization, business strategy, cybersecurity, international consulting, and operational resilience."
   />
+  <link rel="canonical" href="https://treywchristensen.github.io/" />
+  <meta name="theme-color" content="#0c1b33" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Trey Christensen" />
+  <meta property="og:title" content="Trey Christensen | Technology Strategy, AI &amp; Program Leadership" />
+  <meta property="og:description" content="Trey Christensen is a PMP-certified technology and program leader specializing in AI commercialization, business strategy, cybersecurity, international consulting, and operational resilience." />
+  <meta property="og:url" content="https://treywchristensen.github.io/" />
+  <meta property="og:image" content="https://treywchristensen.github.io/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Trey Christensen, technology strategy, AI commercialization, and program leadership" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Trey Christensen | Technology Strategy, AI &amp; Program Leadership" />
+  <meta name="twitter:description" content="Trey Christensen is a PMP-certified technology and program leader specializing in AI commercialization, business strategy, cybersecurity, international consulting, and operational resilience." />
+  <meta name="twitter:image" content="https://treywchristensen.github.io/assets/og-image.png" />
+  <meta name="twitter:image:alt" content="Trey Christensen, technology strategy, AI commercialization, and program leadership" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://treywchristensen.github.io/#website",
+          "url": "https://treywchristensen.github.io/",
+          "name": "Trey Christensen",
+          "description": "Professional portfolio of Trey Christensen, a PMP-certified technology and program leader."
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://treywchristensen.github.io/#profile",
+          "url": "https://treywchristensen.github.io/",
+          "name": "Trey Christensen | Technology Strategy, AI & Program Leadership",
+          "isPartOf": { "@id": "https://treywchristensen.github.io/#website" },
+          "mainEntity": { "@id": "https://treywchristensen.github.io/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://treywchristensen.github.io/#person",
+          "name": "Trey Christensen",
+          "url": "https://treywchristensen.github.io/",
+          "image": "https://treywchristensen.github.io/assets/trey-christensen.png",
+          "jobTitle": "PMP-certified technology and program leader",
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "George Washington University"
+          },
+          "alumniOf": [
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "Troy University"
+            },
+            {
+              "@type": "CollegeOrUniversity",
+              "name": "University of Iowa"
+            }
+          ],
+          "sameAs": [
+            "https://github.com/treywchristensen",
+            "https://www.linkedin.com/in/trey-christensen-b22666263/"
+          ]
+        }
+      ]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -94,6 +159,59 @@
       max-width: var(--max-width);
       margin: 0 auto;
       padding: 0 28px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -56px;
+      z-index: 1100;
+      background: var(--navy-900);
+      color: var(--warm-white);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    .highlights {
+      background: var(--pure-white);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 22px 0;
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      justify-content: start;
+      gap: 10px 28px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .highlights-list li {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .highlights-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal-600);
+      flex-shrink: 0;
+    }
+
+    .featured-summary-short {
+      display: none;
     }
 
     /* Sticky Navigation */
@@ -219,7 +337,23 @@
     .nav-toggle:focus-visible {
       background-color: var(--warm-surface);
       border-color: var(--navy-900);
-      outline: none;
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--teal-600);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* Two-Column Executive Hero */
@@ -366,13 +500,13 @@
     .hero-pillars {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
+      gap: 8px 10px;
       padding-top: 24px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     .hero-pillar {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 500;
       color: #c8d5e6;
       display: inline-flex;
@@ -456,7 +590,8 @@
     }
 
     /* Section Architecture */
-    section[id] {
+    section[id],
+    #santex-case {
       scroll-margin-top: calc(var(--nav-height) + 12px);
     }
 
@@ -675,8 +810,10 @@
       color: var(--navy-800);
       background-color: var(--warm-surface);
       border: 1px solid var(--border-warm);
-      padding: 3px 9px;
-      border-radius: 999px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      line-height: 1.35;
+      max-width: 100%;
     }
 
     .case-type-badge.is-academic {
@@ -733,6 +870,12 @@
       margin-bottom: 20px;
     }
 
+    .featured-section .case-meta {
+      margin-bottom: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
     .case-tag {
       font-size: 0.78rem;
       font-weight: 500;
@@ -745,6 +888,7 @@
 
     .case-toggle {
       width: 100%;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
@@ -829,6 +973,375 @@
       }
     }
 
+    /* Featured Santex Case Study */
+    .case-card.is-featured {
+      grid-column: 1 / -1;
+      border-color: #c5d6d3;
+      box-shadow: var(--shadow-elevated);
+      padding: 40px 38px 32px;
+    }
+
+    .case-card.is-featured::before {
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .featured-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-white);
+      background-color: var(--navy-900);
+      border: 1px solid rgba(73, 182, 174, 0.45);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .case-card.is-featured h3 {
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+      margin-bottom: 16px;
+    }
+
+    .featured-role {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-sm);
+      background-color: var(--teal-100);
+      border: 1px solid var(--teal-border);
+    }
+
+    .featured-role-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+    }
+
+    .featured-role strong {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .featured-classification {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .featured-note {
+      font-size: 0.875rem;
+      color: var(--charcoal-600);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .case-card.is-featured .case-desc {
+      max-width: none;
+      color: var(--charcoal-800);
+      font-size: 1.02rem;
+      line-height: 1.78;
+    }
+
+    .case-card.is-featured.is-expanded .case-desc {
+      max-width: none;
+    }
+
+    .featured-summary p + p {
+      margin-top: 14px;
+    }
+
+    .case-card.is-featured .case-detail-list {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .featured-section {
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      border-left: 3px solid var(--teal-600);
+    }
+
+    .featured-section h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .featured-section p,
+    .featured-section li {
+      font-size: 0.925rem;
+      color: var(--charcoal-800);
+      line-height: 1.68;
+    }
+
+    .featured-section p + p {
+      margin-top: 12px;
+    }
+
+    .featured-list,
+    .featured-recs {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .featured-recs {
+      gap: 14px;
+    }
+
+    .featured-recs strong {
+      color: var(--navy-900);
+    }
+
+    .framework-dim {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 16px 14px;
+    }
+
+    .framework-index {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    .framework-dim h5 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .framework-dim p {
+      font-size: 0.84rem;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+    }
+
+    .deliverable-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+      padding: 0;
+      margin-top: 12px;
+    }
+
+    .deliverable-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .deliverable-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--teal-600);
+    }
+
+    .featured-glance {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 20px;
+    }
+
+    .featured-glance div {
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .featured-glance dt {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 3px;
+    }
+
+    .featured-glance dd {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.4;
+    }
+
+    .framework-flow {
+      margin: 16px 0 14px;
+    }
+
+    .framework-viz {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+    }
+
+    .framework-dim ul {
+      margin: 8px 0 0;
+      padding-left: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .framework-dim li {
+      font-size: 0.8rem;
+      color: var(--charcoal-600);
+      line-height: 1.45;
+    }
+
+    .framework-join {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 4px;
+      color: var(--teal-700);
+    }
+
+    .framework-outcome {
+      background-color: var(--navy-900);
+      color: var(--warm-white);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+    }
+
+    .framework-outcome h5 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--pure-white);
+      margin-bottom: 6px;
+    }
+
+    .framework-outcome p {
+      font-size: 0.86rem;
+      color: #d5e0ee;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .framework-decisions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .framework-decisions span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      background-color: var(--teal-100);
+      border: 1px solid var(--teal-border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .rec-card {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-sm);
+      padding: 14px 14px 12px;
+    }
+
+    .rec-card span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    .rec-card h5 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .rec-card p {
+      font-size: 0.84rem;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .team-note {
+      font-size: 0.86rem;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .timeline-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--teal-700);
+    }
+
+    .timeline-link:hover,
+    .timeline-link:focus-visible {
+      color: var(--navy-900);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .confidentiality-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--charcoal-600);
+      line-height: 1.6;
+    }
+
     .case-detail-block {
       padding: 14px 16px;
       border-radius: var(--radius-sm);
@@ -886,7 +1399,7 @@
       padding: 30px 32px;
       box-shadow: var(--shadow-card);
       display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
+      grid-template-columns: 248px minmax(0, 1fr);
       gap: 28px;
       align-items: start;
       transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
@@ -922,9 +1435,9 @@
     .stage-badge {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--navy-800);
       background-color: var(--warm-surface);
@@ -932,6 +1445,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
+      white-space: nowrap;
     }
 
     .timeline-item.is-current .stage-badge {
@@ -1332,9 +1846,48 @@
         padding: 28px 24px 26px;
       }
 
+      .case-card.is-featured {
+        padding: 28px 24px 26px;
+      }
+
       .case-card::before {
         left: 24px;
         right: 24px;
+      }
+
+      .case-card.is-featured::before {
+        left: 0;
+        right: 0;
+      }
+
+      .framework-viz,
+      .deliverable-list,
+      .rec-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-glance {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .highlights {
+        padding: 18px 0;
+      }
+
+      .highlights-list {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .case-card.is-featured:not(.is-expanded) .featured-summary-full,
+      .case-card.is-featured:not(.is-expanded) .featured-summary-more,
+      .case-card.is-featured:not(.is-expanded) .featured-glance,
+      .case-card.is-featured:not(.is-expanded) .featured-tag-extra {
+        display: none;
+      }
+
+      .case-card.is-featured:not(.is-expanded) .featured-summary-short {
+        display: block;
       }
 
       .timeline {
@@ -1412,9 +1965,48 @@
         padding: 24px 20px 22px;
       }
 
+      .case-card.is-featured {
+        padding: 22px 18px 18px;
+      }
+
+      .case-card.is-featured h3 {
+        font-size: 1.45rem;
+        margin-bottom: 10px;
+      }
+
+      .featured-classification {
+        margin-bottom: 10px;
+      }
+
+      .featured-role {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+      }
+
+      .case-card.is-featured .case-desc {
+        margin-bottom: 14px;
+        line-height: 1.6;
+      }
+
+      .case-card.is-featured .case-meta {
+        margin-bottom: 14px;
+        padding-top: 12px;
+      }
+
       .case-card::before {
         left: 20px;
         right: 20px;
+      }
+
+      .case-card.is-featured::before {
+        left: 0;
+        right: 0;
+      }
+
+      .featured-role {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
       }
 
       .case-detail-block {
@@ -1432,13 +2024,28 @@
         gap: 14px;
       }
     }
+
+    @media (max-width: 360px) {
+      .hero {
+        padding: 40px 0 52px;
+      }
+
+      .hero h1 {
+        font-size: 2.35rem;
+      }
+
+      .hero-summary {
+        margin-bottom: 24px;
+      }
+    }
   </style>
 </head>
 <body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- Sticky Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Trey Christensen Home">
+      <a href="#top" class="brand">
         <span class="brand-monogram" aria-hidden="true">TC</span>
         <span class="brand-name">Trey Christensen</span>
       </a>
@@ -1447,7 +2054,7 @@
         type="button"
         class="nav-toggle"
         id="nav-toggle"
-        aria-label="Toggle navigation menu"
+        aria-label="Open navigation menu"
         aria-expanded="false"
         aria-controls="nav-links"
       >
@@ -1474,32 +2081,33 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Two-Column Executive Hero -->
     <section class="hero" aria-label="Introduction">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy reveal">
-            <span class="hero-eyebrow">Technology Leadership &middot; Strategy &middot; Resilience</span>
+            <span class="hero-eyebrow">Technology &middot; Strategy &middot; Execution</span>
             <h1>Trey Christensen</h1>
             <p class="hero-tagline">
-              Uniting technology leadership, cybersecurity, operational resilience, and business strategy to help organizations navigate complexity and AI innovation.
+              I connect business strategy, AI commercialization, cybersecurity, and program execution to solve complex organizational challenges.
             </p>
             <p class="hero-summary">
-              U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University.
+              PMP-certified technology and program leader with experience in international consulting, operational resilience, and cross-functional delivery. Global STEM MBA candidate at George Washington University.
             </p>
 
             <div class="hero-actions">
               <a href="#projects" class="btn btn-light">View Case Studies</a>
               <a href="#experience" class="btn btn-ghost">Experience Timeline</a>
+              <a href="#contact" class="btn btn-ghost">Contact</a>
             </div>
 
             <div class="hero-pillars" aria-label="Core Focus Areas">
-              <span class="hero-pillar">Technology Leadership</span>
-              <span class="hero-pillar">Business Strategy</span>
+              <span class="hero-pillar">Technology Strategy</span>
+              <span class="hero-pillar">AI Commercialization</span>
+              <span class="hero-pillar">Program Leadership</span>
               <span class="hero-pillar">Cybersecurity</span>
-              <span class="hero-pillar">Operational Resilience</span>
-              <span class="hero-pillar">AI Innovation</span>
+              <span class="hero-pillar">International Consulting</span>
             </div>
           </div>
 
@@ -1507,15 +2115,17 @@
             <figure class="portrait-frame">
               <div class="portrait-card">
                 <img
-                  src="https://github.com/treywchristensen.png"
+                  src="assets/trey-christensen.png"
                   alt="Professional portrait of Trey Christensen"
                   class="portrait-img"
-                  width="350"
-                  height="350"
+                  width="460"
+                  height="460"
+                  decoding="async"
+                  fetchpriority="high"
                 />
                 <figcaption class="portrait-caption">
                   <span><strong>Trey Christensen</strong></span>
-                  <span class="portrait-badge">PMP &middot; STEM MBA Candidate</span>
+                  <span class="portrait-badge">PMP &middot; Program Leadership</span>
                 </figcaption>
               </div>
             </figure>
@@ -1524,24 +2134,36 @@
       </div>
     </section>
 
+    <section class="highlights" aria-label="Professional highlights">
+      <div class="container">
+        <ul class="highlights-list">
+          <li>PMP-Certified Professional</li>
+          <li>International Consulting Experience</li>
+          <li>United States Marine Corps Veteran</li>
+          <li>Global STEM MBA Candidate</li>
+          <li>Master's Degree in International Relations</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- Executive Profile / About Section -->
     <section class="section" id="profile" aria-labelledby="profile-heading">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-kicker">01 / Executive Profile</span>
-          <h2 class="section-title" id="profile-heading">Bridging Technical Execution and Strategic Leadership</h2>
+          <h2 class="section-title" id="profile-heading">Technology, Strategy, and Execution Leadership</h2>
         </div>
 
         <div class="profile-grid">
           <div class="profile-narrative reveal">
             <p>
-              I am a U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University. My background combines technology, operational resilience, cross-functional leadership, and business strategy.
+              I am a PMP-certified technology and program leader. My experience spans program management, cybersecurity, operational resilience, international consulting, and cross-functional leadership, with a Marine Corps foundation in disciplined execution.
             </p>
             <p>
-              Across defense, cybersecurity, and graduate business initiatives, my work centers on helping organizations evaluate emerging technologies, strengthen preparedness, and solve complex business challenges through disciplined leadership and thoughtful execution.
+              I work at the point where technology choices become business decisions: evaluating opportunities, aligning stakeholders, and turning strategy into coordinated delivery. That includes AI commercialization, product and growth questions, and the security and resilience conditions required for durable operations.
             </p>
             <p>
-              I am particularly interested in artificial intelligence, innovation, and designing resilient strategies that translate technical capability into durable organizational value.
+              I am pursuing a Global STEM MBA at George Washington University to extend this professional foundation into commercial technology, strategic leadership, and innovation.
             </p>
           </div>
 
@@ -1551,29 +2173,29 @@
               <li class="pillar-item">
                 <span class="pillar-dot" aria-hidden="true"></span>
                 <div>
-                  <h3>Technology Leadership</h3>
-                  <p>Aligning technical initiatives and cross-functional teams with clear strategic direction.</p>
+                  <h3>Technology &amp; Business Strategy</h3>
+                  <p>Connecting technical capability with commercial priorities and clear strategic direction.</p>
                 </div>
               </li>
               <li class="pillar-item">
                 <span class="pillar-dot" aria-hidden="true"></span>
                 <div>
-                  <h3>Business Strategy</h3>
-                  <p>Evaluating organizational challenges through disciplined analytical and commercial frameworks.</p>
+                  <h3>AI Commercialization</h3>
+                  <p>Evaluating how emerging technology can become practical offerings and growth opportunities.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Program Leadership</h3>
+                  <p>Coordinating stakeholders, risk, and delivery across complex technology and security initiatives.</p>
                 </div>
               </li>
               <li class="pillar-item">
                 <span class="pillar-dot" aria-hidden="true"></span>
                 <div>
                   <h3>Cybersecurity &amp; Operational Resilience</h3>
-                  <p>Strengthening preparedness and organizational continuity in complex operating environments.</p>
-                </div>
-              </li>
-              <li class="pillar-item">
-                <span class="pillar-dot" aria-hidden="true"></span>
-                <div>
-                  <h3>AI Innovation</h3>
-                  <p>Exploring practical applications of generative and analytical AI across workflows and decision-making.</p>
+                  <p>Strengthening preparedness, security operations, and continuity in demanding environments.</p>
                 </div>
               </li>
             </ul>
@@ -1586,18 +2208,222 @@
     <section class="section section-surface" id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">02 / Academic &amp; Conceptual Initiatives</span>
+          <span class="section-kicker">02 / Selected Work</span>
           <h2 class="section-title" id="projects-heading">Projects &amp; Case Studies</h2>
           <p class="section-lead">
-            Academic projects and conceptual initiatives spanning generative AI, digital customer engagement, financial analysis, and cybersecurity preparedness — presented separately from formal professional experience below. Select any initiative to explore its challenge, concept, methodology, and strategic implications.
+            The featured engagement is an international client consulting project. The remaining case studies show distinct capabilities in enterprise AI adoption, product innovation, applied analysis, and organizational resilience.
           </p>
         </div>
 
         <div class="case-grid">
+          <article class="case-card is-featured reveal" id="santex-case">
+            <div class="case-top">
+              <div class="case-top-meta">
+                <span class="featured-kicker">Featured Case Study</span>
+                <span class="case-type-badge is-academic">International Client Consulting Engagement</span>
+              </div>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18"></path>
+                  <path d="M12 3c2.6 2.8 4 6 4 9s-1.4 6.2-4 9c-2.6-2.8-4-6-4-9s1.4-6.2 4-9z"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="case-domain">International Strategy Consulting</span>
+            <h3 id="case-title-0">Santex Group — AI Commercialization &amp; Growth Strategy</h3>
+            <p class="featured-classification">
+              George Washington University | Consulting Abroad Program | Argentina | Spring 2026
+            </p>
+            <div class="featured-role">
+              <span class="featured-role-label">My Role</span>
+              <strong>Innovation Lead — Four-Person MBA Consulting Team</strong>
+            </div>
+            <div class="case-desc featured-summary">
+              <p class="featured-summary-short">
+                Served as Innovation Lead on a four-person MBA consulting team advising Santex Group on AI commercialization, industry prioritization, and scalable growth opportunities across Latin American and U.S. markets.
+              </p>
+              <p class="featured-summary-full">
+                Served as Innovation Lead on a four-person international MBA consulting team advising Santex Group, a global technology services company, on AI commercialization, industry prioritization, product strategy, and scalable growth opportunities across Latin American and U.S. markets.
+              </p>
+              <p class="featured-summary-more">
+                The engagement combined competitive intelligence, market research, strategic evaluation, and business model analysis to develop recommendations for transforming customized technology services into repeatable, commercially viable solutions.
+              </p>
+            </div>
+            <dl class="featured-glance" aria-label="Project at a glance">
+              <div>
+                <dt>Client Industry</dt>
+                <dd>Technology Services</dd>
+              </div>
+              <div>
+                <dt>Strategic Focus</dt>
+                <dd>AI Commercialization and Productization</dd>
+              </div>
+              <div>
+                <dt>Competitive Intelligence</dt>
+                <dd>Industry Benchmarking</dd>
+              </div>
+              <div>
+                <dt>Geographic Focus</dt>
+                <dd>Latin America and United States</dd>
+              </div>
+              <div>
+                <dt>Methodology</dt>
+                <dd>Three-Dimension Industry Evaluation Framework</dd>
+              </div>
+              <div>
+                <dt>Deliverable</dt>
+                <dd>Strategic Recommendations and Final Client Presentation</dd>
+              </div>
+            </dl>
+            <div class="case-meta" aria-label="Santex Group consulting themes">
+              <span class="case-tag">AI Commercialization</span>
+              <span class="case-tag">International Consulting</span>
+              <span class="case-tag">Product Strategy</span>
+              <span class="case-tag">Competitive Intelligence</span>
+              <span class="case-tag featured-tag-extra">Go-to-Market Strategy</span>
+              <span class="case-tag featured-tag-extra">Innovation Leadership</span>
+            </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-0"
+              data-expand-label="Explore Featured Case Study"
+            >
+              <span class="case-toggle-label">Explore Featured Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-0" role="region" aria-labelledby="case-title-0" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="featured-section">
+                    <h4>The Business Challenge</h4>
+                    <p>The consulting team examined how a technology services company could translate AI and engineering capabilities into scalable commercial offerings.</p>
+                    <p>The work focused on industry prioritization, productization, competitive positioning, and growth strategy.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>My Role and Contributions</h4>
+                    <p class="team-note">As Innovation Lead, my individual responsibilities included the following. Recommendations, the evaluation framework, and the final presentation were collective work of the four-person consulting team.</p>
+                    <ul class="featured-list">
+                      <li>Served as Innovation Lead for the consulting team.</li>
+                      <li>Evaluated AI commercialization opportunities across industries and geographic markets.</li>
+                      <li>Assessed opportunities to translate customized technology services into scalable, repeatable offerings.</li>
+                      <li>Examined recurring-revenue models, market differentiation, and geographic expansion opportunities.</li>
+                      <li>Analyzed industry competitors and technology services business models.</li>
+                      <li>Synthesized market research and strategic insights to inform consulting recommendations.</li>
+                      <li>Supported the development and delivery of the final executive-level client presentation.</li>
+                    </ul>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Strategic Approach</h4>
+                    <p>The consulting team used a three-dimension industry evaluation framework. The dimensions were considered together to inform industry prioritization.</p>
+                    <div class="framework-flow">
+                      <div class="framework-viz" role="group" aria-label="Three-dimensional industry evaluation framework">
+                        <div class="framework-dim">
+                          <span class="framework-index">Dimension 01</span>
+                          <h5>Market Attractiveness</h5>
+                          <p>External market opportunity</p>
+                          <ul>
+                            <li>Market growth</li>
+                            <li>Customer demand</li>
+                            <li>AI adoption and maturity</li>
+                            <li>Competitive landscape</li>
+                            <li>Industry and regulatory considerations</li>
+                          </ul>
+                        </div>
+                        <div class="framework-dim">
+                          <span class="framework-index">Dimension 02</span>
+                          <h5>Organizational Strategic Fit</h5>
+                          <p>Alignment with organizational capabilities</p>
+                          <ul>
+                            <li>Industry expertise</li>
+                            <li>Technical capabilities</li>
+                            <li>Delivery capacity</li>
+                            <li>Organizational and cultural readiness</li>
+                            <li>Ability to leverage existing strengths</li>
+                          </ul>
+                        </div>
+                        <div class="framework-dim">
+                          <span class="framework-index">Dimension 03</span>
+                          <h5>Economic Leverage</h5>
+                          <p>Commercial potential</p>
+                          <ul>
+                            <li>Revenue opportunities</li>
+                            <li>Scalability</li>
+                            <li>Repeatability</li>
+                            <li>Recurring-revenue potential</li>
+                            <li>Commercial value creation</li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div class="framework-join" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 4v14"></path>
+                          <path d="M6 13l6 6 6-6"></path>
+                        </svg>
+                      </div>
+                      <div class="framework-outcome">
+                        <h5>Strategic Industry Prioritization</h5>
+                        <p>The three dimensions collectively informed decisions related to productization, market entry, growth strategy, and commercialization.</p>
+                        <div class="framework-decisions" aria-label="Decisions informed by industry prioritization">
+                          <span>Productization</span>
+                          <span>Market Entry</span>
+                          <span>Growth Strategy</span>
+                          <span>Commercialization</span>
+                        </div>
+                      </div>
+                    </div>
+                    <p>The team also conducted competitive benchmarking of technology services business models.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Strategic Deliverables</h4>
+                    <p>The consulting team delivered strategic recommendations to the client on AI commercialization, productization, and growth priorities.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Final Deliverable</h4>
+                    <p><strong>AI Commercialization &amp; Growth Strategy — May 2026</strong></p>
+                    <p>The engagement concluded with a final executive presentation to the client.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Professional Takeaways</h4>
+                    <p>The engagement strengthened my ability to connect technological innovation with commercial strategy, evaluate international business opportunities, collaborate across disciplines, and translate market research into executive recommendations.</p>
+                    <p>It also reinforced the importance of cultural intelligence, organizational readiness, client alignment, and disciplined execution when commercializing emerging technologies.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Skills and Capabilities Demonstrated</h4>
+                    <div class="case-meta" aria-label="Santex Group consulting competencies">
+                      <span class="case-tag">International Strategy Consulting</span>
+                      <span class="case-tag">AI Commercialization</span>
+                      <span class="case-tag">Product Strategy</span>
+                      <span class="case-tag">Go-to-Market Strategy</span>
+                      <span class="case-tag">Competitive Intelligence</span>
+                      <span class="case-tag">Market Research</span>
+                      <span class="case-tag">Innovation Leadership</span>
+                      <span class="case-tag">Business Model Innovation</span>
+                      <span class="case-tag">Strategic Planning</span>
+                      <span class="case-tag">Executive Communication</span>
+                    </div>
+                  </div>
+
+                  <p class="confidentiality-note">Completed through George Washington University's Consulting Abroad Program. This engagement was an academic consulting project rather than employment with Santex Group. Recommendations represent the consulting team's proposed strategies rather than verified implementation outcomes.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="case-card reveal">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 01</span>
+                <span class="case-number">CASE STUDY 02</span>
                 <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1608,15 +2434,15 @@
                 </svg>
               </div>
             </div>
-            <span class="case-domain">Generative AI in Healthcare</span>
+            <span class="case-domain">Enterprise AI Adoption</span>
             <h3 id="case-title-1">MedNexus</h3>
             <p class="case-desc">
-              Exploring generative AI for healthcare workflows — examining how modern AI capabilities can support complex clinical and operational processes while addressing real-world organizational needs.
+              Academic conceptual case study exploring generative AI for healthcare workflows, workflow transformation, and the business value of practical AI adoption.
             </p>
             <div class="case-meta" aria-label="MedNexus themes">
-              <span class="case-tag">Generative AI</span>
-              <span class="case-tag">Healthcare Workflows</span>
-              <span class="case-tag">AI Innovation</span>
+              <span class="case-tag">Enterprise AI</span>
+              <span class="case-tag">Workflow Transformation</span>
+              <span class="case-tag">Business Value</span>
             </div>
             <button
               type="button"
@@ -1656,7 +2482,7 @@
           <article class="case-card reveal reveal-delay-1">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 02</span>
+                <span class="case-number">CASE STUDY 03</span>
                 <span class="case-type-badge">Conceptual Initiative</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1665,15 +2491,15 @@
                 </svg>
               </div>
             </div>
-            <span class="case-domain">Customer Engagement &amp; Digital Innovation</span>
+            <span class="case-domain">Product Innovation &amp; Customer Experience</span>
             <h3 id="case-title-2">Hershey Experience</h3>
             <p class="case-desc">
-              Innovative digital customer engagement concepts focused on reimagining how brands connect with customers through thoughtful digital experiences and strategic innovation.
+              Conceptual product innovation case study on digital customer engagement, customer experience, and brand strategy.
             </p>
             <div class="case-meta" aria-label="Hershey Experience themes">
-              <span class="case-tag">Customer Engagement</span>
-              <span class="case-tag">Digital Innovation</span>
-              <span class="case-tag">Business Strategy</span>
+              <span class="case-tag">Product Innovation</span>
+              <span class="case-tag">Customer Experience</span>
+              <span class="case-tag">Engagement Strategy</span>
             </div>
             <button
               type="button"
@@ -1713,7 +2539,7 @@
           <article class="case-card reveal">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 03</span>
+                <span class="case-number">CASE STUDY 04</span>
                 <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1723,14 +2549,14 @@
                 </svg>
               </div>
             </div>
-            <span class="case-domain">AI-Assisted Financial Analysis &amp; Reporting</span>
+            <span class="case-domain">Applied AI &amp; Decision Support</span>
             <h3 id="case-title-3">AI Market Analyst</h3>
             <p class="case-desc">
-              AI-assisted financial portfolio analysis and reporting — investigating how artificial intelligence can enhance analytical clarity, portfolio evaluation, and structured decision support.
+              Academic conceptual project in AI-assisted financial portfolio analysis and reporting, focused on applied AI, competitive context, and structured decision support.
             </p>
             <div class="case-meta" aria-label="AI Market Analyst themes">
-              <span class="case-tag">Portfolio Analysis</span>
-              <span class="case-tag">AI Reporting</span>
+              <span class="case-tag">Applied AI</span>
+              <span class="case-tag">Competitive Intelligence</span>
               <span class="case-tag">Decision Support</span>
             </div>
             <button
@@ -1771,7 +2597,7 @@
           <article class="case-card reveal reveal-delay-1">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 04</span>
+                <span class="case-number">CASE STUDY 05</span>
                 <span class="case-type-badge">Conceptual Initiative</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1781,15 +2607,15 @@
                 </svg>
               </div>
             </div>
-            <span class="case-domain">Exercise Design &amp; Preparedness</span>
+            <span class="case-domain">Cybersecurity &amp; Organizational Resilience</span>
             <h3 id="case-title-4">Cyber Resilience</h3>
             <p class="case-desc">
-              Cybersecurity exercise design and organizational preparedness concepts aimed at strengthening readiness, cross-functional coordination, and operational resilience against disruption.
+              Conceptual cybersecurity preparedness case study focused on exercise design, risk management, readiness, and organizational resilience.
             </p>
             <div class="case-meta" aria-label="Cyber Resilience themes">
               <span class="case-tag">Cybersecurity</span>
-              <span class="case-tag">Exercise Design</span>
-              <span class="case-tag">Operational Resilience</span>
+              <span class="case-tag">Risk Management</span>
+              <span class="case-tag">Organizational Resilience</span>
             </div>
             <button
               type="button"
@@ -1833,49 +2659,89 @@
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">03 / Experience &amp; Graduate Studies</span>
+          <span class="section-kicker">03 / Career</span>
           <h2 class="section-title" id="experience-heading">Professional Experience Timeline</h2>
           <p class="section-lead">
-            Distinguishing current graduate studies, professional experience in program management and cybersecurity, and foundational U.S. Marine Corps service.
+            Professional employment, an MBA consulting engagement, graduate study, and military service.
           </p>
         </div>
 
         <div class="timeline">
           <article class="timeline-item is-current reveal">
             <div class="timeline-stage">
-              <span class="stage-badge">Academic &middot; Current</span>
-              <p class="stage-context">George Washington University</p>
+              <span class="stage-badge">Academic</span>
+              <p class="stage-context">George Washington University<br />Expected May 2027</p>
             </div>
             <div class="timeline-body">
-              <h3>Global STEM MBA Studies</h3>
+              <h3>STEM MBA Candidate</h3>
               <p>
-                Pursuing the Global STEM MBA at George Washington University, integrating business strategy, analytical problem-solving, artificial intelligence, and innovation to address complex organizational challenges.
+                Pursuing a Master of Business Administration with a STEM focus on business strategy, technology, artificial intelligence, innovation, and organizational leadership.
               </p>
             </div>
           </article>
 
           <article class="timeline-item reveal">
             <div class="timeline-stage">
-              <span class="stage-badge">Professional Experience</span>
-              <p class="stage-context">PMP-Certified Program Manager</p>
+              <span class="stage-badge">Consulting</span>
+              <p class="stage-context">George Washington University<br />Argentina · Spring 2026</p>
             </div>
             <div class="timeline-body">
-              <h3>Program Management Experience</h3>
+              <h3>Innovation Lead — International MBA Consulting Engagement</h3>
               <p>
-                Applying structured program management and cross-functional leadership to coordinate complex initiatives, bridge technical and business stakeholders, and drive strategic execution.
+                Santex Group. George Washington University Consulting Abroad Program. Served as Innovation Lead on a four-person international MBA consulting team evaluating AI commercialization, product strategy, industry prioritization, and scalable growth opportunities for a global technology services company.
+              </p>
+              <a class="timeline-link" href="#santex-case">View featured case study</a>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Employment</span>
+              <p class="stage-context">System High Corporation<br />June 2025 – Present<br />Supported F-35 Joint Program Office</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Insider Threat Program Manager</h3>
+              <p>
+                Established the program baseline and governance structure, and delivered enterprise security training for more than 900 personnel across seven locations.
               </p>
             </div>
           </article>
 
           <article class="timeline-item reveal">
             <div class="timeline-stage">
-              <span class="stage-badge">Professional Experience</span>
-              <p class="stage-context">Cybersecurity Professional</p>
+              <span class="stage-badge">Employment</span>
+              <p class="stage-context">The Tatitlek Corporation<br />April 2025 – June 2025<br />Supported Defense Innovation Unit</p>
             </div>
             <div class="timeline-body">
-              <h3>Cybersecurity Background</h3>
+              <h3>Program Manager</h3>
               <p>
-                Building deep experience in cybersecurity and operational resilience — strengthening organizational preparedness, technology reliability, and security-minded decision-making.
+                Directed innovation bootcamps for Department of Defense organizations and equipped cross-functional teams with AI tools to address mission challenges.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Employment</span>
+              <p class="stage-context">General Dynamics Information Technology<br />July 2023 – April 2025<br />Supported CISA</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Cyber Exercise Planner</h3>
+              <p>
+                Supported cybersecurity exercises and program evaluations for government and private organizations, including more than 100 exercises involving more than 5,000 participants.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Employment</span>
+              <p class="stage-context">ManTech International<br />November 2018 – July 2023<br />Supported Diplomatic Security Service</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Data Manager / Geospatial Tracking Specialist</h3>
+              <p>
+                Led technology project delivery and global operational support, coordinating with embassy teams on overseas missions.
               </p>
             </div>
           </article>
@@ -1883,12 +2749,12 @@
           <article class="timeline-item reveal">
             <div class="timeline-stage">
               <span class="stage-badge">Military Service</span>
-              <p class="stage-context">U.S. Marine Corps Veteran</p>
+              <p class="stage-context">United States Marine Corps<br />January 2013 – October 2018</p>
             </div>
             <div class="timeline-body">
-              <h3>U.S. Marine Corps Service</h3>
+              <h3>Operations Manager, Cyber Network Operator, and Assistant Detachment Commander</h3>
               <p>
-                Developed a foundation in cross-functional leadership, operational resilience, and disciplined execution in demanding environments through service in the United States Marine Corps.
+                Led training, operations, and administrative support for Marine Security Guard students and graduates preparing for overseas diplomatic assignments.
               </p>
             </div>
           </article>
@@ -1923,17 +2789,17 @@
               <li class="credential-item">
                 <span class="credential-type">Graduate &middot; Candidate</span>
                 <h4>Global STEM MBA Candidate</h4>
-                <p>George Washington University</p>
+                <p>George Washington University · Master of Business Administration · Expected May 2027</p>
               </li>
               <li class="credential-item">
                 <span class="credential-type">Graduate Degree</span>
                 <h4>Master's Degree in International Relations</h4>
-                <p>Global affairs, geopolitical analysis, and strategic context</p>
+                <p>Troy University</p>
               </li>
               <li class="credential-item">
                 <span class="credential-type">Undergraduate Degree</span>
                 <h4>Bachelor's Degree in Middle East and Muslim Studies</h4>
-                <p>Regional studies, cultural analysis, and international perspective</p>
+                <p>University of Iowa · Minor in Arabic</p>
               </li>
             </ul>
           </div>
@@ -1953,7 +2819,7 @@
               <li class="credential-item">
                 <span class="credential-type">Certification</span>
                 <h4>Project Management Professional (PMP)</h4>
-                <p>PMP-certified program manager leading cross-functional initiatives and business strategy</p>
+                <p>Certified 2024 · Program leadership and cross-functional execution</p>
               </li>
               <li class="credential-item">
                 <span class="credential-type">Domain Expertise</span>
@@ -1962,8 +2828,8 @@
               </li>
               <li class="credential-item">
                 <span class="credential-type">Service</span>
-                <h4>U.S. Marine Corps Veteran</h4>
-                <p>Cross-functional leadership and operational resilience</p>
+                <h4>Operations Manager, Cyber Network Operator, and Assistant Detachment Commander</h4>
+                <p>United States Marine Corps · Leadership, security, and operational discipline</p>
               </li>
             </ul>
           </div>
@@ -1979,7 +2845,7 @@
             <span class="section-kicker">05 / Connect</span>
             <h2 class="section-title" id="contact-heading">Connect Professionally</h2>
             <p>
-              Explore technical repositories on GitHub or connect directly on LinkedIn.
+              Connect on LinkedIn for professional conversations, or review technical repositories on GitHub.
             </p>
           </div>
           <div class="contact-actions">
@@ -1993,6 +2859,7 @@
                 <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
               </svg>
               <span>LinkedIn</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
             <a
               href="https://github.com/treywchristensen"
@@ -2004,6 +2871,7 @@
                 <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.48 11.48 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z"></path>
               </svg>
               <span>GitHub</span>
+              <span class="visually-hidden"> (opens in a new tab)</span>
             </a>
           </div>
         </div>
@@ -2015,8 +2883,8 @@
     <div class="container footer-inner">
       <p>&copy; <span id="footer-year"></span> Trey Christensen</p>
       <div class="footer-links">
-        <a href="https://github.com/treywchristensen" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/trey-christensen-b22666263/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/treywchristensen" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/trey-christensen-b22666263/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a>
         <a href="#top">Back to top</a>
       </div>
     </div>
@@ -2048,6 +2916,7 @@
         const wasOpen = navLinks.classList.contains("open");
         navLinks.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open navigation menu");
         if (restoreFocus && wasOpen) {
           navToggle.focus();
         }
@@ -2057,6 +2926,7 @@
         navToggle.addEventListener("click", function () {
           const isOpen = navLinks.classList.toggle("open");
           navToggle.setAttribute("aria-expanded", String(isOpen));
+          navToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
         });
 
         navItems.forEach(function (link) {
@@ -2160,7 +3030,9 @@
           panel.inert = !willExpand;
 
           if (label) {
-            label.textContent = willExpand ? "Hide Case Study" : "Explore Case Study";
+            label.textContent = willExpand
+              ? "Hide Case Study"
+              : toggle.getAttribute("data-expand-label") || "Explore Case Study";
           }
         });
       });
