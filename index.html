@@ -205,8 +205,8 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background-color: var(--pure-white);
@@ -592,6 +592,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 28px;
+      align-items: start;
     }
 
     .case-card {
@@ -599,7 +600,7 @@
       background-color: var(--pure-white);
       border: 1px solid var(--border-warm);
       border-radius: var(--radius-md);
-      padding: 36px 34px 32px;
+      padding: 36px 34px 28px;
       box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
@@ -620,13 +621,22 @@
       transition: left 0.3s var(--ease-out), right 0.3s var(--ease-out);
     }
 
-    .case-card:hover {
-      transform: translateY(-4px);
+    .case-card:hover,
+    .case-card.is-expanded {
       border-color: var(--border-strong);
       box-shadow: var(--shadow-elevated);
     }
 
-    .case-card:hover::before {
+    .case-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .case-card.is-expanded:hover {
+      transform: none;
+    }
+
+    .case-card:hover::before,
+    .case-card.is-expanded::before {
       left: 0;
       right: 0;
       border-radius: var(--radius-md) var(--radius-md) 0 0;
@@ -634,18 +644,45 @@
 
     .case-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+
+    .case-top-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
 
     .case-number {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       color: var(--charcoal-500);
+    }
+
+    .case-type-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-800);
+      background-color: var(--warm-surface);
+      border: 1px solid var(--border-warm);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .case-type-badge.is-academic {
+      color: var(--teal-700);
+      background-color: var(--teal-100);
+      border-color: var(--teal-border);
     }
 
     .case-icon {
@@ -667,7 +704,7 @@
       letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--teal-700);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .case-card h3 {
@@ -677,23 +714,23 @@
       color: var(--navy-900);
       line-height: 1.24;
       letter-spacing: -0.015em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .case-desc {
       color: var(--charcoal-600);
-      font-size: 0.975rem;
-      line-height: 1.72;
-      margin-bottom: 26px;
-      flex-grow: 1;
+      font-size: 0.9625rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
     }
 
     .case-meta {
-      padding-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid var(--border-warm);
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 20px;
     }
 
     .case-tag {
@@ -704,6 +741,117 @@
       border: 1px solid var(--border-warm);
       padding: 5px 11px;
       border-radius: 999px;
+    }
+
+    .case-toggle {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-warm);
+      background-color: var(--warm-white);
+      color: var(--navy-900);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+        color 0.2s var(--ease-out);
+    }
+
+    .case-toggle:hover {
+      background-color: var(--warm-surface);
+      border-color: var(--teal-600);
+      color: var(--teal-700);
+    }
+
+    .case-toggle:focus-visible {
+      outline: 2px solid var(--teal-600);
+      outline-offset: 2px;
+    }
+
+    .case-card.is-expanded .case-toggle {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--warm-white);
+    }
+
+    .case-card.is-expanded .case-toggle:hover {
+      background-color: var(--navy-800);
+      border-color: var(--navy-800);
+      color: var(--pure-white);
+    }
+
+    .case-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .case-card.is-expanded .case-chevron {
+      transform: rotate(180deg);
+    }
+
+    .case-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s var(--ease-out), opacity 0.28s var(--ease-out);
+    }
+
+    .case-card.is-expanded .case-details {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .case-details-inner {
+      overflow: hidden;
+    }
+
+    .case-detail-list {
+      padding-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 769px) {
+      .case-card.is-expanded {
+        grid-column: 1 / -1;
+      }
+
+      .case-card.is-expanded .case-desc {
+        max-width: 760px;
+      }
+    }
+
+    .case-detail-block {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      border-left: 3px solid var(--teal-600);
+    }
+
+    .case-detail-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 5px;
+    }
+
+    .case-detail-block p {
+      font-size: 0.9rem;
+      color: var(--charcoal-800);
+      line-height: 1.65;
     }
 
     /* Professional Experience Timeline */
@@ -957,17 +1105,45 @@
       line-height: 1.72;
     }
 
-    .contact-action {
+    .contact-actions {
       position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
       flex-shrink: 0;
+    }
+
+    .btn-teal {
+      background-color: rgba(73, 182, 174, 0.14);
+      color: var(--warm-white);
+      border: 1px solid rgba(73, 182, 174, 0.55);
+    }
+
+    .btn-teal:hover {
+      background-color: rgba(73, 182, 174, 0.24);
+      border-color: var(--teal-400);
+      transform: translateY(-2px);
+    }
+
+    .nav-toggle .icon-close {
+      display: none;
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-menu {
+      display: none;
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-close {
+      display: block;
     }
 
     /* Footer */
     .footer {
       background-color: var(--navy-950);
-      color: #9fb0c7;
+      color: #a8b9cf;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 34px 0;
+      padding: 36px 0;
       font-size: 0.8875rem;
     }
 
@@ -976,22 +1152,33 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 16px 24px;
     }
 
     .footer-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      flex-wrap: wrap;
+      gap: 14px 24px;
     }
 
     .footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       color: #d6e1f0;
       transition: color 0.2s var(--ease-out);
     }
 
-    .footer a:hover {
+    .footer a:hover,
+    .footer a:focus-visible {
       color: var(--teal-400);
+      outline: none;
+    }
+
+    .footer a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
 
     /* Restrained Fade-In Animations */
@@ -1028,6 +1215,9 @@
       .btn,
       .case-card,
       .case-card::before,
+      .case-toggle,
+      .case-chevron,
+      .case-details,
       .timeline-item,
       .nav-links a::after {
         transition: none;
@@ -1134,6 +1324,10 @@
         gap: 22px;
       }
 
+      .case-detail-list {
+        grid-template-columns: 1fr;
+      }
+
       .case-card {
         padding: 28px 24px 26px;
       }
@@ -1174,6 +1368,70 @@
         padding: 36px 24px;
       }
     }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .hero {
+        padding: 56px 0 68px;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        gap: 8px;
+      }
+
+      .hero-eyebrow::before {
+        width: 16px;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+
+      .hero-pillars {
+        gap: 8px 14px;
+      }
+
+      .portrait-frame {
+        max-width: 276px;
+      }
+
+      .case-card {
+        padding: 24px 20px 22px;
+      }
+
+      .case-card::before {
+        left: 20px;
+        right: 20px;
+      }
+
+      .case-detail-block {
+        padding: 12px 14px;
+      }
+
+      .pillars-panel,
+      .credential-group {
+        padding: 24px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -1193,10 +1451,14 @@
         aria-expanded="false"
         aria-controls="nav-links"
       >
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
 
@@ -1324,17 +1586,20 @@
     <section class="section section-surface" id="projects" aria-labelledby="projects-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">02 / Selected Initiatives</span>
+          <span class="section-kicker">02 / Academic &amp; Conceptual Initiatives</span>
           <h2 class="section-title" id="projects-heading">Projects &amp; Case Studies</h2>
           <p class="section-lead">
-            Concept development and applied initiatives spanning generative AI, digital customer engagement, financial analysis, and cybersecurity preparedness.
+            Academic projects and conceptual initiatives spanning generative AI, digital customer engagement, financial analysis, and cybersecurity preparedness — presented separately from formal professional experience below. Select any initiative to explore its challenge, concept, methodology, and strategic implications.
           </p>
         </div>
 
         <div class="case-grid">
           <article class="case-card reveal">
             <div class="case-top">
-              <span class="case-number">CASE STUDY 01</span>
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 01</span>
+                <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
+              </div>
               <div class="case-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 6v12"></path>
@@ -1344,7 +1609,7 @@
               </div>
             </div>
             <span class="case-domain">Generative AI in Healthcare</span>
-            <h3>MedNexus</h3>
+            <h3 id="case-title-1">MedNexus</h3>
             <p class="case-desc">
               Exploring generative AI for healthcare workflows — examining how modern AI capabilities can support complex clinical and operational processes while addressing real-world organizational needs.
             </p>
@@ -1353,11 +1618,47 @@
               <span class="case-tag">Healthcare Workflows</span>
               <span class="case-tag">AI Innovation</span>
             </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-1"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-1" role="region" aria-labelledby="case-title-1" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Healthcare workflows involve complex coordination, dense operational information, and stringent reliability demands that create friction across administrative and clinical processes.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>A conceptual generative AI workflow approach exploring how AI-assisted synthesis and process support can streamline healthcare operations without compromising human oversight.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>Generative AI workflow framing, operational analysis, and strategic evaluation of emerging technology adoption in high-stakes environments.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Reinforced that generative AI in healthcare creates sustainable value only when aligned with governance, operational resilience, and practical cross-functional adoption.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="case-card reveal reveal-delay-1">
             <div class="case-top">
-              <span class="case-number">CASE STUDY 02</span>
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 02</span>
+                <span class="case-type-badge">Conceptual Initiative</span>
+              </div>
               <div class="case-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3l2.6 5.26L20 9.04l-4 3.9.94 5.52L12 15.85l-4.94 2.61.94-5.52-4-3.9 5.4-.78L12 3z"></path>
@@ -1365,7 +1666,7 @@
               </div>
             </div>
             <span class="case-domain">Customer Engagement &amp; Digital Innovation</span>
-            <h3>Hershey Experience</h3>
+            <h3 id="case-title-2">Hershey Experience</h3>
             <p class="case-desc">
               Innovative digital customer engagement concepts focused on reimagining how brands connect with customers through thoughtful digital experiences and strategic innovation.
             </p>
@@ -1374,11 +1675,47 @@
               <span class="case-tag">Digital Innovation</span>
               <span class="case-tag">Business Strategy</span>
             </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-2"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-2" role="region" aria-labelledby="case-title-2" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Established consumer brands face continuous pressure to evolve customer touchpoints and deliver memorable, modern digital engagement alongside physical brand experiences.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>Digital customer engagement concepts designed to deepen customer interaction, extend brand touchpoints, and explore new avenues for innovation-led value creation.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>Digital innovation ideation, customer experience strategy, and business-strategy framing connecting user engagement to organizational priorities.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Highlighted that digital engagement concepts are most compelling when anchored in clear customer value, strategic coherence, and practical execution pathways.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="case-card reveal">
             <div class="case-top">
-              <span class="case-number">CASE STUDY 03</span>
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 03</span>
+                <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
+              </div>
               <div class="case-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 3v18h18"></path>
@@ -1387,7 +1724,7 @@
               </div>
             </div>
             <span class="case-domain">AI-Assisted Financial Analysis &amp; Reporting</span>
-            <h3>AI Market Analyst</h3>
+            <h3 id="case-title-3">AI Market Analyst</h3>
             <p class="case-desc">
               AI-assisted financial portfolio analysis and reporting — investigating how artificial intelligence can enhance analytical clarity, portfolio evaluation, and structured decision support.
             </p>
@@ -1396,11 +1733,47 @@
               <span class="case-tag">AI Reporting</span>
               <span class="case-tag">Decision Support</span>
             </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-3"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-3" role="region" aria-labelledby="case-title-3" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Synthesizing portfolio positions and market developments into clear, structured reporting requires substantial manual effort and disciplined analytical framing.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>An AI-assisted financial portfolio analysis and reporting concept structured to organize market context and support clearer executive and investor-oriented review.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>AI-assisted analytical workflows, financial portfolio analysis concepts, and structured business reporting design.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Underscored the value of pairing AI-assisted analysis with transparent methodology, critical human judgment, and clear communication of strategic trade-offs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
 
           <article class="case-card reveal reveal-delay-1">
             <div class="case-top">
-              <span class="case-number">CASE STUDY 04</span>
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 04</span>
+                <span class="case-type-badge">Conceptual Initiative</span>
+              </div>
               <div class="case-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -1409,7 +1782,7 @@
               </div>
             </div>
             <span class="case-domain">Exercise Design &amp; Preparedness</span>
-            <h3>Cyber Resilience</h3>
+            <h3 id="case-title-4">Cyber Resilience</h3>
             <p class="case-desc">
               Cybersecurity exercise design and organizational preparedness concepts aimed at strengthening readiness, cross-functional coordination, and operational resilience against disruption.
             </p>
@@ -1417,6 +1790,39 @@
               <span class="case-tag">Cybersecurity</span>
               <span class="case-tag">Exercise Design</span>
               <span class="case-tag">Operational Resilience</span>
+            </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-4"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-4" role="region" aria-labelledby="case-title-4" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Technical security controls alone cannot guarantee organizational continuity when cyber disruptions test leadership coordination, communication, and decision-making under stress.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>Cybersecurity exercise design and preparedness concepts that align technical teams and business leaders around realistic scenarios and repeatable resilience practices.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>Cybersecurity exercise design, operational resilience principles, and cross-functional organizational preparedness planning.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Demonstrated that operational resilience is an executive leadership imperative — connecting cybersecurity readiness directly to business continuity and stakeholder trust.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </article>
         </div>
@@ -1427,17 +1833,17 @@
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker">03 / Career Progression</span>
+          <span class="section-kicker">03 / Experience &amp; Graduate Studies</span>
           <h2 class="section-title" id="experience-heading">Professional Experience Timeline</h2>
           <p class="section-lead">
-            A trajectory grounded in military leadership, cybersecurity, program management, and executive business education.
+            Distinguishing current graduate studies, professional experience in program management and cybersecurity, and foundational U.S. Marine Corps service.
           </p>
         </div>
 
         <div class="timeline">
           <article class="timeline-item is-current reveal">
             <div class="timeline-stage">
-              <span class="stage-badge">Current</span>
+              <span class="stage-badge">Academic &middot; Current</span>
               <p class="stage-context">George Washington University</p>
             </div>
             <div class="timeline-body">
@@ -1450,7 +1856,7 @@
 
           <article class="timeline-item reveal">
             <div class="timeline-stage">
-              <span class="stage-badge">Leadership</span>
+              <span class="stage-badge">Professional Experience</span>
               <p class="stage-context">PMP-Certified Program Manager</p>
             </div>
             <div class="timeline-body">
@@ -1463,7 +1869,7 @@
 
           <article class="timeline-item reveal">
             <div class="timeline-stage">
-              <span class="stage-badge">Technology</span>
+              <span class="stage-badge">Professional Experience</span>
               <p class="stage-context">Cybersecurity Professional</p>
             </div>
             <div class="timeline-body">
@@ -1476,7 +1882,7 @@
 
           <article class="timeline-item reveal">
             <div class="timeline-stage">
-              <span class="stage-badge">Foundation</span>
+              <span class="stage-badge">Military Service</span>
               <p class="stage-context">U.S. Marine Corps Veteran</p>
             </div>
             <div class="timeline-body">
@@ -1571,22 +1977,33 @@
         <div class="contact-banner reveal">
           <div class="contact-copy">
             <span class="section-kicker">05 / Connect</span>
-            <h2 class="section-title" id="contact-heading">Explore My Work on GitHub</h2>
+            <h2 class="section-title" id="contact-heading">Connect Professionally</h2>
             <p>
-              View repositories, portfolio code, and ongoing technical initiatives directly on GitHub.
+              Explore technical repositories on GitHub or connect directly on LinkedIn.
             </p>
           </div>
-          <div class="contact-action">
+          <div class="contact-actions">
             <a
-              href="https://github.com/treywchristensen"
+              href="https://www.linkedin.com/in/trey-christensen-b22666263/"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-light"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/treywchristensen"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-teal"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.48 11.48 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z"></path>
               </svg>
-              <span>github.com/treywchristensen</span>
+              <span>GitHub</span>
             </a>
           </div>
         </div>
@@ -1599,6 +2016,7 @@
       <p>&copy; <span id="footer-year"></span> Trey Christensen</p>
       <div class="footer-links">
         <a href="https://github.com/treywchristensen" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/trey-christensen-b22666263/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="#top">Back to top</a>
       </div>
     </div>
@@ -1625,10 +2043,14 @@
       const navLinks = document.getElementById("nav-links");
       const navItems = Array.from(document.querySelectorAll(".nav-links a"));
 
-      function closeMenu() {
+      function closeMenu(restoreFocus) {
         if (!navToggle || !navLinks) return;
+        const wasOpen = navLinks.classList.contains("open");
         navLinks.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
+        if (restoreFocus && wasOpen) {
+          navToggle.focus();
+        }
       }
 
       if (navToggle && navLinks) {
@@ -1638,12 +2060,30 @@
         });
 
         navItems.forEach(function (link) {
-          link.addEventListener("click", closeMenu);
+          link.addEventListener("click", function () {
+            closeMenu(false);
+          });
+        });
+
+        document.addEventListener("click", function (event) {
+          if (
+            navLinks.classList.contains("open") &&
+            navbar &&
+            !navbar.contains(event.target)
+          ) {
+            closeMenu(false);
+          }
         });
 
         document.addEventListener("keydown", function (event) {
           if (event.key === "Escape") {
-            closeMenu();
+            closeMenu(true);
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768) {
+            closeMenu(false);
           }
         });
       }
@@ -1654,6 +2094,11 @@
         navItems.forEach(function (link) {
           const isMatch = id !== null && link.getAttribute("href") === "#" + id;
           link.classList.toggle("active", isMatch);
+          if (isMatch) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
         });
       }
 
@@ -1697,6 +2142,28 @@
       updateActiveNav();
       window.addEventListener("scroll", onScrollActiveNav, { passive: true });
       window.addEventListener("resize", onScrollActiveNav, { passive: true });
+
+      // Interactive expandable case-study cards
+      const caseToggles = Array.from(document.querySelectorAll(".case-toggle"));
+      caseToggles.forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+          const card = toggle.closest(".case-card");
+          const panelId = toggle.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+          const label = toggle.querySelector(".case-toggle-label");
+          if (!card || !panel) return;
+
+          const willExpand = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(willExpand));
+          card.classList.toggle("is-expanded", willExpand);
+          panel.setAttribute("aria-hidden", String(!willExpand));
+          panel.inert = !willExpand;
+
+          if (label) {
+            label.textContent = willExpand ? "Hide Case Study" : "Explore Case Study";
+          }
+        });
+      });
 
       // Restrained fade-in reveals
       const prefersReducedMotion =
