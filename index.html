@@ -675,8 +675,10 @@
       color: var(--navy-800);
       background-color: var(--warm-surface);
       border: 1px solid var(--border-warm);
-      padding: 3px 9px;
-      border-radius: 999px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      line-height: 1.35;
+      max-width: 100%;
     }
 
     .case-type-badge.is-academic {
@@ -731,6 +733,12 @@
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 20px;
+    }
+
+    .featured-section .case-meta {
+      margin-bottom: 0;
+      padding-top: 0;
+      border-top: 0;
     }
 
     .case-tag {
@@ -829,6 +837,218 @@
       }
     }
 
+    /* Featured Santex Case Study */
+    .case-card.is-featured {
+      grid-column: 1 / -1;
+      border-color: #c5d6d3;
+      box-shadow: var(--shadow-elevated);
+      padding: 40px 38px 32px;
+    }
+
+    .case-card.is-featured::before {
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .featured-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-white);
+      background-color: var(--navy-900);
+      border: 1px solid rgba(73, 182, 174, 0.45);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .case-card.is-featured h3 {
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+      margin-bottom: 16px;
+    }
+
+    .featured-role {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-sm);
+      background-color: var(--teal-100);
+      border: 1px solid var(--teal-border);
+    }
+
+    .featured-role-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+    }
+
+    .featured-role strong {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .featured-classification {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .featured-note {
+      font-size: 0.875rem;
+      color: var(--charcoal-600);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .case-card.is-featured .case-desc {
+      max-width: none;
+      color: var(--charcoal-800);
+      font-size: 1.02rem;
+      line-height: 1.78;
+    }
+
+    .case-card.is-featured.is-expanded .case-desc {
+      max-width: none;
+    }
+
+    .featured-summary p + p {
+      margin-top: 14px;
+    }
+
+    .case-card.is-featured .case-detail-list {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .featured-section {
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      border-left: 3px solid var(--teal-600);
+    }
+
+    .featured-section h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-bottom: 10px;
+    }
+
+    .featured-section p,
+    .featured-section li {
+      font-size: 0.925rem;
+      color: var(--charcoal-800);
+      line-height: 1.68;
+    }
+
+    .featured-section p + p {
+      margin-top: 12px;
+    }
+
+    .featured-list,
+    .featured-recs {
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .featured-recs {
+      gap: 14px;
+    }
+
+    .featured-recs strong {
+      color: var(--navy-900);
+    }
+
+    .framework-viz {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 14px;
+    }
+
+    .framework-dim {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-top: 3px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 16px 14px;
+    }
+
+    .framework-index {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--teal-700);
+      margin-bottom: 6px;
+    }
+
+    .framework-dim h5 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .framework-dim p {
+      font-size: 0.84rem;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+    }
+
+    .deliverable-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+      padding: 0;
+      margin-top: 12px;
+    }
+
+    .deliverable-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .deliverable-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--teal-600);
+    }
+
+    .confidentiality-note {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: var(--charcoal-600);
+      line-height: 1.6;
+    }
+
     .case-detail-block {
       padding: 14px 16px;
       border-radius: var(--radius-sm);
@@ -886,7 +1106,7 @@
       padding: 30px 32px;
       box-shadow: var(--shadow-card);
       display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
+      grid-template-columns: 248px minmax(0, 1fr);
       gap: 28px;
       align-items: start;
       transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
@@ -922,9 +1142,9 @@
     .stage-badge {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--navy-800);
       background-color: var(--warm-surface);
@@ -932,6 +1152,7 @@
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
+      white-space: nowrap;
     }
 
     .timeline-item.is-current .stage-badge {
@@ -1332,9 +1553,23 @@
         padding: 28px 24px 26px;
       }
 
+      .case-card.is-featured {
+        padding: 28px 24px 26px;
+      }
+
       .case-card::before {
         left: 24px;
         right: 24px;
+      }
+
+      .case-card.is-featured::before {
+        left: 0;
+        right: 0;
+      }
+
+      .framework-viz,
+      .deliverable-list {
+        grid-template-columns: 1fr;
       }
 
       .timeline {
@@ -1412,9 +1647,24 @@
         padding: 24px 20px 22px;
       }
 
+      .case-card.is-featured {
+        padding: 24px 20px 22px;
+      }
+
       .case-card::before {
         left: 20px;
         right: 20px;
+      }
+
+      .case-card.is-featured::before {
+        left: 0;
+        right: 0;
+      }
+
+      .featured-role {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
       }
 
       .case-detail-block {
@@ -1589,15 +1839,177 @@
           <span class="section-kicker">02 / Academic &amp; Conceptual Initiatives</span>
           <h2 class="section-title" id="projects-heading">Projects &amp; Case Studies</h2>
           <p class="section-lead">
-            Academic projects and conceptual initiatives spanning generative AI, digital customer engagement, financial analysis, and cybersecurity preparedness — presented separately from formal professional experience below. Select any initiative to explore its challenge, concept, methodology, and strategic implications.
+            Featuring a real-client MBA consulting engagement with Santex Group, followed by academic projects and conceptual initiatives spanning generative AI, digital customer engagement, financial analysis, and cybersecurity preparedness. These initiatives are presented separately from formal professional experience. Select any card to explore its challenge, contribution, methodology, and strategic implications.
           </p>
         </div>
 
         <div class="case-grid">
+          <article class="case-card is-featured reveal">
+            <div class="case-top">
+              <div class="case-top-meta">
+                <span class="featured-kicker">Featured Case Study</span>
+                <span class="case-type-badge is-academic">Real-Client Academic Consulting Project</span>
+              </div>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18"></path>
+                  <path d="M12 3c2.6 2.8 4 6 4 9s-1.4 6.2-4 9c-2.6-2.8-4-6-4-9s1.4-6.2 4-9z"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="case-domain">International Strategy Consulting</span>
+            <h3 id="case-title-0">Santex Group — AI Commercialization &amp; Growth Strategy</h3>
+            <p class="featured-classification">
+              International Client Consulting | George Washington University | Consulting Abroad Program | Argentina | Spring 2026
+            </p>
+            <div class="featured-role">
+              <span class="featured-role-label">My Role</span>
+              <strong>Innovation Lead — Four-Person MBA Consulting Team</strong>
+            </div>
+            <div class="case-desc featured-summary">
+              <p>
+                As Innovation Lead for a George Washington University MBA international consulting engagement, I collaborated with Santex Group, a global technology services company, to evaluate AI commercialization opportunities, prioritize high-value industries, and develop strategies for scalable business growth across Latin American and U.S. markets.
+              </p>
+              <p>
+                The engagement focused on translating emerging technology capabilities into commercially viable offerings, balancing market demand, organizational capabilities, cultural readiness, regulatory considerations, and long-term revenue potential.
+              </p>
+            </div>
+            <p class="featured-note">
+              This engagement is presented as a real-client academic consulting project through George Washington University. It is not employment with Santex Group, and the recommendations below were not implemented outcomes.
+            </p>
+            <div class="case-meta" aria-label="Santex Group consulting themes">
+              <span class="case-tag">AI Commercialization</span>
+              <span class="case-tag">International Strategy Consulting</span>
+              <span class="case-tag">Product Strategy</span>
+              <span class="case-tag">Go-to-Market Strategy</span>
+              <span class="case-tag">Competitive Intelligence</span>
+              <span class="case-tag">Innovation Leadership</span>
+            </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-0"
+              data-expand-label="Explore Featured Case Study"
+            >
+              <span class="case-toggle-label">Explore Featured Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-0" role="region" aria-labelledby="case-title-0" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="featured-section">
+                    <h4>Business Challenge</h4>
+                    <p>Santex sought to identify opportunities to expand its AI-enabled service offerings, differentiate itself in increasingly competitive markets, and create scalable growth opportunities beyond traditional project-based technology services.</p>
+                    <p>Our team evaluated how the organization could leverage its existing technical expertise, industry relationships, and delivery capabilities to develop repeatable solutions without abandoning its established services business.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>My Contribution</h4>
+                    <ul class="featured-list">
+                      <li>Served as Innovation Lead, contributing strategic insights, innovation vision, and opportunity prioritization.</li>
+                      <li>Conducted international market research and competitive benchmarking.</li>
+                      <li>Evaluated AI commercialization opportunities across industries and geographic markets.</li>
+                      <li>Contributed to productization strategies that connect customized technology services with scalable, reusable offerings.</li>
+                      <li>Assessed opportunities for recurring revenue, market differentiation, and geographic expansion.</li>
+                      <li>Contributed to executive-level strategic recommendations and the final client presentation.</li>
+                    </ul>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Strategic Approach</h4>
+                    <p>Our consulting team developed a weighted industry evaluation framework incorporating three dimensions:</p>
+                    <div class="framework-viz" role="group" aria-label="Three-dimensional industry evaluation framework">
+                      <div class="framework-dim">
+                        <span class="framework-index">Dimension 01</span>
+                        <h5>Market Attractiveness</h5>
+                      </div>
+                      <div class="framework-dim">
+                        <span class="framework-index">Dimension 02</span>
+                        <h5>Organizational Strategic Fit</h5>
+                      </div>
+                      <div class="framework-dim">
+                        <span class="framework-index">Dimension 03</span>
+                        <h5>Economic Leverage</h5>
+                      </div>
+                    </div>
+                    <p>The framework assessed factors including market growth, customer demand, AI maturity, industry experience, delivery scalability, regulatory considerations, cultural readiness, and commercial value creation.</p>
+                    <p>We also benchmarked industry peers, including Globant, CI&amp;T, and Endava, to examine how technology services companies integrate reusable intellectual property, platforms, accelerators, and recurring-revenue offerings into their business models.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Key Strategic Recommendations</h4>
+                    <ol class="featured-recs">
+                      <li>
+                        <strong>Deepen Existing Industry Capabilities.</strong>
+                        Explore modular financial technology solutions for agribusiness organizations and cooperatives, incorporating digital payments, AI-enabled financial processes, and regulatory compliance capabilities.
+                      </li>
+                      <li>
+                        <strong>Expand into Financial Services.</strong>
+                        Evaluate scalable financial planning technology and AI-enabled platform opportunities for banking and financial services organizations.
+                      </li>
+                      <li>
+                        <strong>Adopt a Hybrid Product-and-Services Model.</strong>
+                        Retain the organization's core consulting and engineering services while developing modular, repeatable technology offerings that could support recurring revenue and more scalable delivery.
+                      </li>
+                      <li>
+                        <strong>Pursue Phased International Expansion.</strong>
+                        Leverage Latin American market experience to validate solutions, establish commercial credibility, and inform subsequent expansion into the United States.
+                      </li>
+                    </ol>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Final Deliverable</h4>
+                    <p><strong>AI Commercialization &amp; Growth Strategy — May 2026</strong></p>
+                    <p>The final executive presentation included:</p>
+                    <ul class="deliverable-list">
+                      <li>International market and industry analysis</li>
+                      <li>Competitive benchmarking</li>
+                      <li>Weighted opportunity-scoring framework</li>
+                      <li>AI commercialization recommendations</li>
+                      <li>Agribusiness and financial services platform concepts</li>
+                      <li>Productization strategy</li>
+                      <li>Phased implementation roadmaps</li>
+                      <li>Illustrative business models and performance measurement frameworks</li>
+                    </ul>
+                    <p class="confidentiality-note">These were strategic recommendations developed for the client through an MBA consulting engagement. They are not described as implemented solutions, and no achieved financial results are claimed. The original client presentation, confidential client information, internal financial data, proprietary implementation details, and unverified outcomes are not published here.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Key Learning Outcomes</h4>
+                    <p>This engagement strengthened my ability to connect technological innovation with commercial strategy, evaluate complex international business opportunities, collaborate across disciplines, and translate market research into actionable executive recommendations.</p>
+                    <p>It also reinforced the importance of cultural intelligence, organizational readiness, client alignment, and disciplined execution when commercializing emerging technologies.</p>
+                  </div>
+
+                  <div class="featured-section">
+                    <h4>Skills and Competencies</h4>
+                    <div class="case-meta" aria-label="Santex Group consulting competencies">
+                      <span class="case-tag">International Strategy Consulting</span>
+                      <span class="case-tag">AI Commercialization</span>
+                      <span class="case-tag">Product Strategy</span>
+                      <span class="case-tag">Go-to-Market Strategy</span>
+                      <span class="case-tag">Competitive Intelligence</span>
+                      <span class="case-tag">Market Research</span>
+                      <span class="case-tag">Innovation Leadership</span>
+                      <span class="case-tag">Financial Technology</span>
+                      <span class="case-tag">Business Model Innovation</span>
+                      <span class="case-tag">Strategic Planning</span>
+                      <span class="case-tag">Executive Communication</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="case-card reveal">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 01</span>
+                <span class="case-number">CASE STUDY 02</span>
                 <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1656,7 +2068,7 @@
           <article class="case-card reveal reveal-delay-1">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 02</span>
+                <span class="case-number">CASE STUDY 03</span>
                 <span class="case-type-badge">Conceptual Initiative</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1713,7 +2125,7 @@
           <article class="case-card reveal">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 03</span>
+                <span class="case-number">CASE STUDY 04</span>
                 <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1771,7 +2183,7 @@
           <article class="case-card reveal reveal-delay-1">
             <div class="case-top">
               <div class="case-top-meta">
-                <span class="case-number">CASE STUDY 04</span>
+                <span class="case-number">CASE STUDY 05</span>
                 <span class="case-type-badge">Conceptual Initiative</span>
               </div>
               <div class="case-icon" aria-hidden="true">
@@ -1836,7 +2248,7 @@
           <span class="section-kicker">03 / Experience &amp; Graduate Studies</span>
           <h2 class="section-title" id="experience-heading">Professional Experience Timeline</h2>
           <p class="section-lead">
-            Distinguishing current graduate studies, professional experience in program management and cybersecurity, and foundational U.S. Marine Corps service.
+            Distinguishing current graduate studies, an MBA consulting engagement, professional experience in program management and cybersecurity, and foundational U.S. Marine Corps service.
           </p>
         </div>
 
@@ -1850,6 +2262,19 @@
               <h3>Global STEM MBA Studies</h3>
               <p>
                 Pursuing the Global STEM MBA at George Washington University, integrating business strategy, analytical problem-solving, artificial intelligence, and innovation to address complex organizational challenges.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">MBA Consulting Project</span>
+              <p class="stage-context">George Washington University<br />Argentina · Spring 2026</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Santex Group — AI Commercialization &amp; Growth Strategy</h3>
+              <p>
+                Served as Innovation Lead on a four-person MBA consulting team for a George Washington University Consulting Abroad Program engagement with Santex Group. This was a real-client academic consulting project, not employment with Santex, focused on evaluating AI commercialization opportunities and developing strategic recommendations for scalable growth.
               </p>
             </div>
           </article>
@@ -2160,7 +2585,9 @@
           panel.inert = !willExpand;
 
           if (label) {
-            label.textContent = willExpand ? "Hide Case Study" : "Explore Case Study";
+            label.textContent = willExpand
+              ? "Hide Case Study"
+              : toggle.getAttribute("data-expand-label") || "Explore Case Study";
           }
         });
       });
