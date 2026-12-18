@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trey Christensen | Technology Leadership, Cybersecurity &amp; Strategy</title>
+  <meta
+    name="description"
+    content="Executive portfolio of Trey Christensen — U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Palette: Deep Navy, Charcoal, Warm White, Subtle Teal */
+      --navy-950: #071120;
+      --navy-900: #0c1b33;
+      --navy-800: #13294b;
+      --navy-700: #1c3a66;
+
+      --charcoal-900: #1a212c;
+      --charcoal-800: #293241;
+      --charcoal-600: #4c5768;
+      --charcoal-500: #667385;
+
+      --warm-white: #faf9f6;
+      --warm-surface: #f3f1ec;
+      --pure-white: #ffffff;
+      --border-warm: #e4e1d8;
+      --border-strong: #d2cec2;
+
+      --teal-700: #0f6b66;
+      --teal-600: #14807a;
+      --teal-400: #49b6ae;
+      --teal-100: #e3f3f1;
+      --teal-border: rgba(20, 128, 122, 0.22);
+
+      /* Typography */
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Layout & Elevation */
+      --nav-height: 76px;
+      --max-width: 1140px;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-card: 0 2px 6px rgba(12, 27, 51, 0.04), 0 12px 28px rgba(12, 27, 51, 0.05);
+      --shadow-elevated: 0 16px 40px rgba(12, 27, 51, 0.1);
+      --shadow-portrait: 0 24px 56px rgba(7, 17, 32, 0.42);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--charcoal-900);
+      background-color: var(--warm-white);
+      line-height: 1.7;
+      font-size: 1rem;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Sticky Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background-color: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 33, 44, 0.07);
+      transition: background-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out),
+        border-color 0.25s var(--ease-out);
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(250, 249, 246, 0.98);
+      border-bottom-color: var(--border-warm);
+      box-shadow: 0 8px 24px rgba(12, 27, 51, 0.06);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--navy-900);
+    }
+
+    .brand-monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background-color: var(--navy-900);
+      color: var(--warm-white);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(73, 182, 174, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: -0.015em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      position: relative;
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9125rem;
+      font-weight: 500;
+      color: var(--charcoal-600);
+      transition: color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 4px;
+      height: 2px;
+      background-color: var(--teal-600);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--navy-900);
+      outline: none;
+    }
+
+    .nav-links a.active {
+      color: var(--navy-900);
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--pure-white);
+      color: var(--navy-900);
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    }
+
+    .nav-toggle:hover,
+    .nav-toggle:focus-visible {
+      background-color: var(--warm-surface);
+      border-color: var(--navy-900);
+      outline: none;
+    }
+
+    /* Two-Column Executive Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 56%, var(--navy-800) 100%);
+      color: var(--warm-white);
+      padding: 96px 0 108px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(73, 182, 174, 0.14), transparent 44%),
+        radial-gradient(circle at 8% 88%, rgba(28, 58, 102, 0.42), transparent 48%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(73, 182, 174, 0.45) 50%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 350px);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-400);
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background-color: var(--teal-400);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.75rem, 5.2vw, 4.15rem);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.025em;
+      color: var(--pure-white);
+      margin-bottom: 22px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.125rem, 2vw, 1.3rem);
+      font-weight: 500;
+      color: #e6edf6;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    .hero-summary {
+      font-size: 1.0125rem;
+      line-height: 1.75;
+      color: #b9c7da;
+      max-width: 580px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      transition: transform 0.25s var(--ease-out), background-color 0.25s var(--ease-out),
+        border-color 0.25s var(--ease-out), color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+      cursor: pointer;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--teal-400);
+      outline-offset: 2px;
+    }
+
+    .btn-light {
+      background-color: var(--warm-white);
+      color: var(--navy-900);
+      box-shadow: 0 8px 22px rgba(7, 17, 32, 0.28);
+    }
+
+    .btn-light:hover {
+      background-color: var(--pure-white);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--warm-white);
+      border: 1px solid rgba(250, 249, 246, 0.28);
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(73, 182, 174, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-pillar {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #c8d5e6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .hero-pillar::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--teal-400);
+      flex-shrink: 0;
+    }
+
+    /* Hero Headshot Frame */
+    .hero-portrait-col {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .portrait-frame::before {
+      content: "";
+      position: absolute;
+      inset: -14px -14px 14px 14px;
+      border: 1px solid rgba(73, 182, 174, 0.32);
+      border-radius: var(--radius-lg);
+      pointer-events: none;
+    }
+
+    .portrait-card {
+      position: relative;
+      z-index: 1;
+      background-color: var(--navy-800);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-portrait);
+    }
+
+    .portrait-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 12px;
+      background-color: var(--navy-900);
+    }
+
+    .portrait-caption {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 14px 6px 4px;
+      font-size: 0.875rem;
+      color: #c8d5e6;
+    }
+
+    .portrait-caption strong {
+      color: var(--pure-white);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .portrait-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal-400);
+      line-height: 1.4;
+    }
+
+    /* Section Architecture */
+    section[id] {
+      scroll-margin-top: calc(var(--nav-height) + 12px);
+    }
+
+    .section {
+      padding: 108px 0;
+    }
+
+    .section-surface {
+      background-color: var(--warm-surface);
+      border-top: 1px solid var(--border-warm);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin-bottom: 56px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 14px;
+    }
+
+    .section-kicker::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background-color: var(--teal-600);
+      opacity: 0.55;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      margin-bottom: 16px;
+    }
+
+    .section-lead {
+      font-size: 1.0625rem;
+      color: var(--charcoal-600);
+      line-height: 1.72;
+    }
+
+    /* Executive Profile / About Section */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .profile-narrative p {
+      color: var(--charcoal-800);
+      font-size: 1.0625rem;
+      line-height: 1.82;
+      margin-bottom: 22px;
+    }
+
+    .profile-narrative p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pillars-panel {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pillars-panel-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .pillar-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .pillar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--teal-600);
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+
+    .pillar-item h3 {
+      font-size: 0.975rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .pillar-item p {
+      font-size: 0.8875rem;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+    }
+
+    /* Case-Study Projects Grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+
+    .case-card {
+      position: relative;
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 36px 34px 28px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out),
+        border-color 0.3s var(--ease-out);
+    }
+
+    .case-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 34px;
+      right: 34px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy-900) 0%, var(--teal-600) 100%);
+      border-radius: 0 0 3px 3px;
+      opacity: 0.88;
+      transition: left 0.3s var(--ease-out), right 0.3s var(--ease-out);
+    }
+
+    .case-card:hover,
+    .case-card.is-expanded {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .case-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .case-card.is-expanded:hover {
+      transform: none;
+    }
+
+    .case-card:hover::before,
+    .case-card.is-expanded::before {
+      left: 0;
+      right: 0;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+    }
+
+    .case-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .case-top-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .case-number {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--charcoal-500);
+    }
+
+    .case-type-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-800);
+      background-color: var(--warm-surface);
+      border: 1px solid var(--border-warm);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .case-type-badge.is-academic {
+      color: var(--teal-700);
+      background-color: var(--teal-100);
+      border-color: var(--teal-border);
+    }
+
+    .case-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      color: var(--navy-900);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .case-domain {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 8px;
+    }
+
+    .case-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    .case-desc {
+      color: var(--charcoal-600);
+      font-size: 0.9625rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .case-meta {
+      padding-top: 18px;
+      border-top: 1px solid var(--border-warm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .case-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--charcoal-800);
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .case-toggle {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-warm);
+      background-color: var(--warm-white);
+      color: var(--navy-900);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out),
+        color 0.2s var(--ease-out);
+    }
+
+    .case-toggle:hover {
+      background-color: var(--warm-surface);
+      border-color: var(--teal-600);
+      color: var(--teal-700);
+    }
+
+    .case-toggle:focus-visible {
+      outline: 2px solid var(--teal-600);
+      outline-offset: 2px;
+    }
+
+    .case-card.is-expanded .case-toggle {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--warm-white);
+    }
+
+    .case-card.is-expanded .case-toggle:hover {
+      background-color: var(--navy-800);
+      border-color: var(--navy-800);
+      color: var(--pure-white);
+    }
+
+    .case-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .case-card.is-expanded .case-chevron {
+      transform: rotate(180deg);
+    }
+
+    .case-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.34s var(--ease-out), opacity 0.28s var(--ease-out);
+    }
+
+    .case-card.is-expanded .case-details {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .case-details-inner {
+      overflow: hidden;
+    }
+
+    .case-detail-list {
+      padding-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 769px) {
+      .case-card.is-expanded {
+        grid-column: 1 / -1;
+      }
+
+      .case-card.is-expanded .case-desc {
+        max-width: 760px;
+      }
+    }
+
+    .case-detail-block {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--warm-white);
+      border: 1px solid var(--border-warm);
+      border-left: 3px solid var(--teal-600);
+    }
+
+    .case-detail-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 5px;
+    }
+
+    .case-detail-block p {
+      font-size: 0.9rem;
+      color: var(--charcoal-800);
+      line-height: 1.65;
+    }
+
+    /* Professional Experience Timeline */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-left: 34px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        var(--teal-600) 0%,
+        var(--border-strong) 45%,
+        var(--border-warm) 100%
+      );
+    }
+
+    .timeline-item {
+      position: relative;
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 30px 32px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 34px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--warm-white);
+      border: 3px solid var(--navy-900);
+      box-shadow: 0 0 0 4px var(--warm-white);
+    }
+
+    .timeline-item.is-current::before {
+      border-color: var(--teal-600);
+      background-color: var(--teal-600);
+    }
+
+    .timeline-stage {
+      padding-top: 2px;
+    }
+
+    .stage-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--navy-800);
+      background-color: var(--warm-surface);
+      border: 1px solid var(--border-warm);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item.is-current .stage-badge {
+      color: var(--teal-700);
+      background-color: var(--teal-100);
+      border-color: var(--teal-border);
+    }
+
+    .stage-context {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--charcoal-500);
+      line-height: 1.5;
+    }
+
+    .timeline-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .timeline-body p {
+      font-size: 0.9625rem;
+      color: var(--charcoal-600);
+      line-height: 1.7;
+    }
+
+    /* Education & Qualifications Two-Column Layout */
+    .credentials-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .credential-group {
+      background-color: var(--pure-white);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 36px 34px;
+      box-shadow: var(--shadow-card);
+      height: 100%;
+    }
+
+    .credential-group-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .group-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--navy-900);
+      color: var(--warm-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .group-icon.accent {
+      background-color: var(--teal-700);
+    }
+
+    .credential-group-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      letter-spacing: -0.01em;
+    }
+
+    .credential-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .credential-item {
+      padding-left: 16px;
+      border-left: 2px solid var(--border-warm);
+      transition: border-color 0.25s var(--ease-out);
+    }
+
+    .credential-item:hover {
+      border-left-color: var(--teal-600);
+    }
+
+    .credential-type {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal-700);
+      margin-bottom: 4px;
+    }
+
+    .credential-item h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--charcoal-900);
+      line-height: 1.38;
+      margin-bottom: 4px;
+    }
+
+    .credential-item p {
+      font-size: 0.9125rem;
+      color: var(--charcoal-600);
+      line-height: 1.55;
+    }
+
+    /* Executive Contact Callout */
+    .contact-section {
+      padding: 88px 0 108px;
+    }
+
+    .contact-banner {
+      position: relative;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--warm-white);
+      border-radius: var(--radius-lg);
+      padding: 60px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      box-shadow: var(--shadow-elevated);
+      overflow: hidden;
+    }
+
+    .contact-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 15%, rgba(73, 182, 174, 0.18), transparent 46%);
+      pointer-events: none;
+    }
+
+    .contact-copy {
+      position: relative;
+      max-width: 580px;
+    }
+
+    .contact-copy .section-kicker {
+      color: var(--teal-400);
+    }
+
+    .contact-copy .section-kicker::after {
+      background-color: var(--teal-400);
+    }
+
+    .contact-copy .section-title {
+      color: var(--pure-white);
+      margin-bottom: 12px;
+    }
+
+    .contact-copy p {
+      color: #c5d3e5;
+      font-size: 1.025rem;
+      line-height: 1.72;
+    }
+
+    .contact-actions {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-teal {
+      background-color: rgba(73, 182, 174, 0.14);
+      color: var(--warm-white);
+      border: 1px solid rgba(73, 182, 174, 0.55);
+    }
+
+    .btn-teal:hover {
+      background-color: rgba(73, 182, 174, 0.24);
+      border-color: var(--teal-400);
+      transform: translateY(-2px);
+    }
+
+    .nav-toggle .icon-close {
+      display: none;
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-menu {
+      display: none;
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-close {
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--navy-950);
+      color: #a8b9cf;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 36px 0;
+      font-size: 0.8875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+    }
+
+    .footer a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: #d6e1f0;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .footer a:hover,
+    .footer a:focus-visible {
+      color: var(--teal-400);
+      outline: none;
+    }
+
+    .footer a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Restrained Fade-In Animations */
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+
+    .js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.07s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.14s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .btn,
+      .case-card,
+      .case-card::before,
+      .case-toggle,
+      .case-chevron,
+      .case-details,
+      .timeline-item,
+      .nav-links a::after {
+        transition: none;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-portrait-col {
+        justify-content: flex-start;
+      }
+
+      .portrait-frame {
+        max-width: 300px;
+      }
+
+      .profile-grid,
+      .credentials-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .contact-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 48px 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background-color: var(--warm-white);
+        border-bottom: 1px solid var(--border-warm);
+        box-shadow: 0 14px 28px rgba(12, 27, 51, 0.09);
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 20px 20px;
+        gap: 4px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 14px;
+      }
+
+      .nav-links a::after {
+        left: 14px;
+        right: auto;
+        width: 28px;
+      }
+
+      .hero {
+        padding: 68px 0 76px;
+      }
+
+      .hero-portrait-col {
+        justify-content: center;
+      }
+
+      .portrait-frame {
+        max-width: 300px;
+      }
+
+      .portrait-frame::before {
+        inset: -10px -10px 10px 10px;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .section-header {
+        margin-bottom: 40px;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .case-detail-list {
+        grid-template-columns: 1fr;
+      }
+
+      .case-card {
+        padding: 28px 24px 26px;
+      }
+
+      .case-card::before {
+        left: 24px;
+        right: 24px;
+      }
+
+      .timeline {
+        padding-left: 26px;
+      }
+
+      .timeline::before {
+        left: 6px;
+      }
+
+      .timeline-item {
+        padding: 24px 22px;
+      }
+
+      .timeline-item::before {
+        left: -26px;
+        top: 28px;
+        width: 14px;
+        height: 14px;
+      }
+
+      .credential-group {
+        padding: 28px 24px;
+      }
+
+      .contact-section {
+        padding: 64px 0 76px;
+      }
+
+      .contact-banner {
+        padding: 36px 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .hero {
+        padding: 56px 0 68px;
+      }
+
+      .hero-eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        gap: 8px;
+      }
+
+      .hero-eyebrow::before {
+        width: 16px;
+      }
+
+      .hero-actions,
+      .contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+      }
+
+      .hero-actions .btn,
+      .contact-actions .btn {
+        width: 100%;
+      }
+
+      .hero-pillars {
+        gap: 8px 14px;
+      }
+
+      .portrait-frame {
+        max-width: 276px;
+      }
+
+      .case-card {
+        padding: 24px 20px 22px;
+      }
+
+      .case-card::before {
+        left: 20px;
+        right: 20px;
+      }
+
+      .case-detail-block {
+        padding: 12px 14px;
+      }
+
+      .pillars-panel,
+      .credential-group {
+        padding: 24px 20px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Trey Christensen Home">
+        <span class="brand-monogram" aria-hidden="true">TC</span>
+        <span class="brand-name">Trey Christensen</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#qualifications">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Two-Column Executive Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <span class="hero-eyebrow">Technology Leadership &middot; Strategy &middot; Resilience</span>
+            <h1>Trey Christensen</h1>
+            <p class="hero-tagline">
+              Uniting technology leadership, cybersecurity, operational resilience, and business strategy to help organizations navigate complexity and AI innovation.
+            </p>
+            <p class="hero-summary">
+              U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-light">View Case Studies</a>
+              <a href="#experience" class="btn btn-ghost">Experience Timeline</a>
+            </div>
+
+            <div class="hero-pillars" aria-label="Core Focus Areas">
+              <span class="hero-pillar">Technology Leadership</span>
+              <span class="hero-pillar">Business Strategy</span>
+              <span class="hero-pillar">Cybersecurity</span>
+              <span class="hero-pillar">Operational Resilience</span>
+              <span class="hero-pillar">AI Innovation</span>
+            </div>
+          </div>
+
+          <div class="hero-portrait-col reveal reveal-delay-1">
+            <figure class="portrait-frame">
+              <div class="portrait-card">
+                <img
+                  src="https://github.com/treywchristensen.png"
+                  alt="Professional portrait of Trey Christensen"
+                  class="portrait-img"
+                  width="350"
+                  height="350"
+                />
+                <figcaption class="portrait-caption">
+                  <span><strong>Trey Christensen</strong></span>
+                  <span class="portrait-badge">PMP &middot; STEM MBA Candidate</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Executive Profile / About Section -->
+    <section class="section" id="profile" aria-labelledby="profile-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 / Executive Profile</span>
+          <h2 class="section-title" id="profile-heading">Bridging Technical Execution and Strategic Leadership</h2>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-narrative reveal">
+            <p>
+              I am a U.S. Marine Corps veteran, PMP-certified program manager, cybersecurity professional, and Global STEM MBA candidate at George Washington University. My background combines technology, operational resilience, cross-functional leadership, and business strategy.
+            </p>
+            <p>
+              Across defense, cybersecurity, and graduate business initiatives, my work centers on helping organizations evaluate emerging technologies, strengthen preparedness, and solve complex business challenges through disciplined leadership and thoughtful execution.
+            </p>
+            <p>
+              I am particularly interested in artificial intelligence, innovation, and designing resilient strategies that translate technical capability into durable organizational value.
+            </p>
+          </div>
+
+          <aside class="pillars-panel reveal reveal-delay-1" aria-label="Leadership Focus Areas">
+            <div class="pillars-panel-title">Core Leadership Pillars</div>
+            <ul class="pillar-list">
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Technology Leadership</h3>
+                  <p>Aligning technical initiatives and cross-functional teams with clear strategic direction.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Business Strategy</h3>
+                  <p>Evaluating organizational challenges through disciplined analytical and commercial frameworks.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>Cybersecurity &amp; Operational Resilience</h3>
+                  <p>Strengthening preparedness and organizational continuity in complex operating environments.</p>
+                </div>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-dot" aria-hidden="true"></span>
+                <div>
+                  <h3>AI Innovation</h3>
+                  <p>Exploring practical applications of generative and analytical AI across workflows and decision-making.</p>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case-Study Projects Section -->
+    <section class="section section-surface" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 / Academic &amp; Conceptual Initiatives</span>
+          <h2 class="section-title" id="projects-heading">Projects &amp; Case Studies</h2>
+          <p class="section-lead">
+            Academic projects and conceptual initiatives spanning generative AI, digital customer engagement, financial analysis, and cybersecurity preparedness — presented separately from formal professional experience below. Select any initiative to explore its challenge, concept, methodology, and strategic implications.
+          </p>
+        </div>
+
+        <div class="case-grid">
+          <article class="case-card reveal">
+            <div class="case-top">
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 01</span>
+                <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
+              </div>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 6v12"></path>
+                  <path d="M6 12h12"></path>
+                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                </svg>
+              </div>
+            </div>
+            <span class="case-domain">Generative AI in Healthcare</span>
+            <h3 id="case-title-1">MedNexus</h3>
+            <p class="case-desc">
+              Exploring generative AI for healthcare workflows — examining how modern AI capabilities can support complex clinical and operational processes while addressing real-world organizational needs.
+            </p>
+            <div class="case-meta" aria-label="MedNexus themes">
+              <span class="case-tag">Generative AI</span>
+              <span class="case-tag">Healthcare Workflows</span>
+              <span class="case-tag">AI Innovation</span>
+            </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-1"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-1" role="region" aria-labelledby="case-title-1" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Healthcare workflows involve complex coordination, dense operational information, and stringent reliability demands that create friction across administrative and clinical processes.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>A conceptual generative AI workflow approach exploring how AI-assisted synthesis and process support can streamline healthcare operations without compromising human oversight.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>Generative AI workflow framing, operational analysis, and strategic evaluation of emerging technology adoption in high-stakes environments.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Reinforced that generative AI in healthcare creates sustainable value only when aligned with governance, operational resilience, and practical cross-functional adoption.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card reveal reveal-delay-1">
+            <div class="case-top">
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 02</span>
+                <span class="case-type-badge">Conceptual Initiative</span>
+              </div>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l2.6 5.26L20 9.04l-4 3.9.94 5.52L12 15.85l-4.94 2.61.94-5.52-4-3.9 5.4-.78L12 3z"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="case-domain">Customer Engagement &amp; Digital Innovation</span>
+            <h3 id="case-title-2">Hershey Experience</h3>
+            <p class="case-desc">
+              Innovative digital customer engagement concepts focused on reimagining how brands connect with customers through thoughtful digital experiences and strategic innovation.
+            </p>
+            <div class="case-meta" aria-label="Hershey Experience themes">
+              <span class="case-tag">Customer Engagement</span>
+              <span class="case-tag">Digital Innovation</span>
+              <span class="case-tag">Business Strategy</span>
+            </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-2"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-2" role="region" aria-labelledby="case-title-2" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Established consumer brands face continuous pressure to evolve customer touchpoints and deliver memorable, modern digital engagement alongside physical brand experiences.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>Digital customer engagement concepts designed to deepen customer interaction, extend brand touchpoints, and explore new avenues for innovation-led value creation.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>Digital innovation ideation, customer experience strategy, and business-strategy framing connecting user engagement to organizational priorities.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Highlighted that digital engagement concepts are most compelling when anchored in clear customer value, strategic coherence, and practical execution pathways.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card reveal">
+            <div class="case-top">
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 03</span>
+                <span class="case-type-badge is-academic">Academic / Conceptual Project</span>
+              </div>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 15l4-4 3 3 5-6"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="case-domain">AI-Assisted Financial Analysis &amp; Reporting</span>
+            <h3 id="case-title-3">AI Market Analyst</h3>
+            <p class="case-desc">
+              AI-assisted financial portfolio analysis and reporting — investigating how artificial intelligence can enhance analytical clarity, portfolio evaluation, and structured decision support.
+            </p>
+            <div class="case-meta" aria-label="AI Market Analyst themes">
+              <span class="case-tag">Portfolio Analysis</span>
+              <span class="case-tag">AI Reporting</span>
+              <span class="case-tag">Decision Support</span>
+            </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-3"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-3" role="region" aria-labelledby="case-title-3" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Synthesizing portfolio positions and market developments into clear, structured reporting requires substantial manual effort and disciplined analytical framing.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>An AI-assisted financial portfolio analysis and reporting concept structured to organize market context and support clearer executive and investor-oriented review.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>AI-assisted analytical workflows, financial portfolio analysis concepts, and structured business reporting design.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Underscored the value of pairing AI-assisted analysis with transparent methodology, critical human judgment, and clear communication of strategic trade-offs.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card reveal reveal-delay-1">
+            <div class="case-top">
+              <div class="case-top-meta">
+                <span class="case-number">CASE STUDY 04</span>
+                <span class="case-type-badge">Conceptual Initiative</span>
+              </div>
+              <div class="case-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+            </div>
+            <span class="case-domain">Exercise Design &amp; Preparedness</span>
+            <h3 id="case-title-4">Cyber Resilience</h3>
+            <p class="case-desc">
+              Cybersecurity exercise design and organizational preparedness concepts aimed at strengthening readiness, cross-functional coordination, and operational resilience against disruption.
+            </p>
+            <div class="case-meta" aria-label="Cyber Resilience themes">
+              <span class="case-tag">Cybersecurity</span>
+              <span class="case-tag">Exercise Design</span>
+              <span class="case-tag">Operational Resilience</span>
+            </div>
+            <button
+              type="button"
+              class="case-toggle"
+              aria-expanded="false"
+              aria-controls="case-detail-4"
+            >
+              <span class="case-toggle-label">Explore Case Study</span>
+              <svg class="case-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="case-details" id="case-detail-4" role="region" aria-labelledby="case-title-4" aria-hidden="true" inert>
+              <div class="case-details-inner">
+                <div class="case-detail-list">
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Business Challenge</span>
+                    <p>Technical security controls alone cannot guarantee organizational continuity when cyber disruptions test leadership coordination, communication, and decision-making under stress.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Proposed Solution</span>
+                    <p>Cybersecurity exercise design and preparedness concepts that align technical teams and business leaders around realistic scenarios and repeatable resilience practices.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Methodologies &amp; Focus</span>
+                    <p>Cybersecurity exercise design, operational resilience principles, and cross-functional organizational preparedness planning.</p>
+                  </div>
+                  <div class="case-detail-block">
+                    <span class="case-detail-label">Learning Outcomes &amp; Business Implications</span>
+                    <p>Demonstrated that operational resilience is an executive leadership imperative — connecting cybersecurity readiness directly to business continuity and stakeholder trust.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Experience Timeline -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 / Experience &amp; Graduate Studies</span>
+          <h2 class="section-title" id="experience-heading">Professional Experience Timeline</h2>
+          <p class="section-lead">
+            Distinguishing current graduate studies, professional experience in program management and cybersecurity, and foundational U.S. Marine Corps service.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item is-current reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Academic &middot; Current</span>
+              <p class="stage-context">George Washington University</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Global STEM MBA Studies</h3>
+              <p>
+                Pursuing the Global STEM MBA at George Washington University, integrating business strategy, analytical problem-solving, artificial intelligence, and innovation to address complex organizational challenges.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Professional Experience</span>
+              <p class="stage-context">PMP-Certified Program Manager</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Program Management Experience</h3>
+              <p>
+                Applying structured program management and cross-functional leadership to coordinate complex initiatives, bridge technical and business stakeholders, and drive strategic execution.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Professional Experience</span>
+              <p class="stage-context">Cybersecurity Professional</p>
+            </div>
+            <div class="timeline-body">
+              <h3>Cybersecurity Background</h3>
+              <p>
+                Building deep experience in cybersecurity and operational resilience — strengthening organizational preparedness, technology reliability, and security-minded decision-making.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-stage">
+              <span class="stage-badge">Military Service</span>
+              <p class="stage-context">U.S. Marine Corps Veteran</p>
+            </div>
+            <div class="timeline-body">
+              <h3>U.S. Marine Corps Service</h3>
+              <p>
+                Developed a foundation in cross-functional leadership, operational resilience, and disciplined execution in demanding environments through service in the United States Marine Corps.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Qualifications Section -->
+    <section class="section section-surface" id="qualifications" aria-labelledby="qualifications-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 / Credentials</span>
+          <h2 class="section-title" id="qualifications-heading">Education &amp; Qualifications</h2>
+          <p class="section-lead">
+            Academic foundation and professional credentials spanning business, international affairs, program management, and cybersecurity.
+          </p>
+        </div>
+
+        <div class="credentials-layout">
+          <div class="credential-group reveal">
+            <div class="credential-group-header">
+              <div class="group-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                  <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>
+                </svg>
+              </div>
+              <h3>Education</h3>
+            </div>
+
+            <ul class="credential-list">
+              <li class="credential-item">
+                <span class="credential-type">Graduate &middot; Candidate</span>
+                <h4>Global STEM MBA Candidate</h4>
+                <p>George Washington University</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Graduate Degree</span>
+                <h4>Master's Degree in International Relations</h4>
+                <p>Global affairs, geopolitical analysis, and strategic context</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Undergraduate Degree</span>
+                <h4>Bachelor's Degree in Middle East and Muslim Studies</h4>
+                <p>Regional studies, cultural analysis, and international perspective</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="credential-group reveal reveal-delay-1">
+            <div class="credential-group-header">
+              <div class="group-icon accent" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="5"></circle>
+                  <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5"></path>
+                </svg>
+              </div>
+              <h3>Professional Qualifications</h3>
+            </div>
+
+            <ul class="credential-list">
+              <li class="credential-item">
+                <span class="credential-type">Certification</span>
+                <h4>Project Management Professional (PMP)</h4>
+                <p>PMP-certified program manager leading cross-functional initiatives and business strategy</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Domain Expertise</span>
+                <h4>Cybersecurity Professional</h4>
+                <p>Technology leadership, cybersecurity preparedness, and operational resilience</p>
+              </li>
+              <li class="credential-item">
+                <span class="credential-type">Service</span>
+                <h4>U.S. Marine Corps Veteran</h4>
+                <p>Cross-functional leadership and operational resilience</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-banner reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">05 / Connect</span>
+            <h2 class="section-title" id="contact-heading">Connect Professionally</h2>
+            <p>
+              Explore technical repositories on GitHub or connect directly on LinkedIn.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a
+              href="https://www.linkedin.com/in/trey-christensen-b22666263/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-light"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="https://github.com/treywchristensen"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-teal"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.48 11.48 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63 0.5 12 0.5z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="footer-year"></span> Trey Christensen</p>
+      <div class="footer-links">
+        <a href="https://github.com/treywchristensen" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/trey-christensen-b22666263/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const yearEl = document.getElementById("footer-year");
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      // Sticky navbar state on scroll
+      const navbar = document.getElementById("navbar");
+      function updateNavbarState() {
+        if (!navbar) return;
+        navbar.classList.toggle("scrolled", window.scrollY > 12);
+      }
+      updateNavbarState();
+      window.addEventListener("scroll", updateNavbarState, { passive: true });
+
+      // Mobile navigation menu
+      const navToggle = document.getElementById("nav-toggle");
+      const navLinks = document.getElementById("nav-links");
+      const navItems = Array.from(document.querySelectorAll(".nav-links a"));
+
+      function closeMenu(restoreFocus) {
+        if (!navToggle || !navLinks) return;
+        const wasOpen = navLinks.classList.contains("open");
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        if (restoreFocus && wasOpen) {
+          navToggle.focus();
+        }
+      }
+
+      if (navToggle && navLinks) {
+        navToggle.addEventListener("click", function () {
+          const isOpen = navLinks.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        navItems.forEach(function (link) {
+          link.addEventListener("click", function () {
+            closeMenu(false);
+          });
+        });
+
+        document.addEventListener("click", function (event) {
+          if (
+            navLinks.classList.contains("open") &&
+            navbar &&
+            !navbar.contains(event.target)
+          ) {
+            closeMenu(false);
+          }
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeMenu(true);
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768) {
+            closeMenu(false);
+          }
+        });
+      }
+
+      // Active navigation link tracking
+      const sections = Array.from(document.querySelectorAll("main section[id]"));
+      function setActiveLink(id) {
+        navItems.forEach(function (link) {
+          const isMatch = id !== null && link.getAttribute("href") === "#" + id;
+          link.classList.toggle("active", isMatch);
+          if (isMatch) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      }
+
+      let navTicking = false;
+      function updateActiveNav() {
+        navTicking = false;
+        if (sections.length === 0) return;
+
+        const navHeight = navbar ? navbar.offsetHeight : 76;
+        const atBottom =
+          window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 24;
+
+        if (atBottom) {
+          setActiveLink(sections[sections.length - 1].id);
+          return;
+        }
+
+        const firstTop = sections[0].getBoundingClientRect().top;
+        if (firstTop > navHeight + 120) {
+          setActiveLink(null);
+          return;
+        }
+
+        let currentId = sections[0].id;
+        for (let i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= navHeight + 120) {
+            currentId = sections[i].id;
+          }
+        }
+        setActiveLink(currentId);
+      }
+
+      function onScrollActiveNav() {
+        if (!navTicking) {
+          navTicking = true;
+          window.requestAnimationFrame(updateActiveNav);
+        }
+      }
+
+      updateActiveNav();
+      window.addEventListener("scroll", onScrollActiveNav, { passive: true });
+      window.addEventListener("resize", onScrollActiveNav, { passive: true });
+
+      // Interactive expandable case-study cards
+      const caseToggles = Array.from(document.querySelectorAll(".case-toggle"));
+      caseToggles.forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+          const card = toggle.closest(".case-card");
+          const panelId = toggle.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+          const label = toggle.querySelector(".case-toggle-label");
+          if (!card || !panel) return;
+
+          const willExpand = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(willExpand));
+          card.classList.toggle("is-expanded", willExpand);
+          panel.setAttribute("aria-hidden", String(!willExpand));
+          panel.inert = !willExpand;
+
+          if (label) {
+            label.textContent = willExpand ? "Hide Case Study" : "Explore Case Study";
+          }
+        });
+      });
+
+      // Restrained fade-in reveals
+      const prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const revealEls = Array.from(document.querySelectorAll(".reveal"));
+
+      if (!prefersReducedMotion && "IntersectionObserver" in window && revealEls.length > 0) {
+        document.documentElement.classList.add("js-reveal");
+
+        const revealObserver = new IntersectionObserver(
+          function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+        );
+
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
